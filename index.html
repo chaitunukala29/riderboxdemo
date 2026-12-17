@@ -1,0 +1,4459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070709">
+  <title>RIDER BOX | Premium Motorcycle Accessories &amp; Performance Mods</title>
+  <meta name="description" content="RIDER BOX — International-grade motorcycle helmets, Bi-LED headlights, billet mobile mounts, carbon exhausts, and precision bike modification gear.">
+
+  <!-- Typography: Racing Display + Clean UI Sans + Telemetry Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Preload Hero LCP image -->
+  <link rel="preload" as="image" href="https://live.staticflickr.com/5625/30498612082_792b0a706f_b.jpg" fetchpriority="high">
+
+  <style>
+    /* ==========================================================================
+       RIDER BOX — DESIGN SYSTEM & CASCADE LAYERS
+       Theme: Obsidian Carbon (#070709), Gunmetal (#111116), Racing Red (#c8102e)
+       ========================================================================== */
+    @layer reset, tokens, base, layout, components, animations, utilities;
+
+    @layer tokens {
+      :root {
+        /* Color Palette */
+        --bg-canvas: #070709;
+        --bg-surface: #101015;
+        --bg-elevated: #17171f;
+        --bg-card-hover: #1d1d27;
+        --bg-glass: rgba(12, 12, 16, 0.84);
+
+        --text-primary: #f5f5f7;
+        --text-secondary: #a4a4b5;
+        --text-muted: #767687;
+
+        /* Racing Red Tokens (checked >= 4.5:1 contrast with white btn text & dark bg) */
+        --brand-red: #c8102e;
+        --brand-red-hover: #e11638;
+        --brand-red-text: #ff4d5e;
+        --brand-red-glow: rgba(200, 16, 46, 0.35);
+        --brand-amber: #f59e0b;
+        --brand-emerald: #10b981;
+
+        --border-subtle: rgba(255, 255, 255, 0.1);
+        --border-strong: rgba(255, 255, 255, 0.22);
+        --border-accent: rgba(255, 77, 94, 0.52);
+
+        /* Typography */
+        --font-display: 'Barlow Condensed', 'Impact', 'Arial Narrow', sans-serif;
+        --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+        /* Layout & Radii */
+        --container-max: 1320px;
+        --gutter: clamp(1rem, 3vw, 2.25rem);
+        --radius-sm: 6px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+        --radius-pill: 999px;
+
+        /* Motion */
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+
+        /* Scrollbars & native controls */
+        color-scheme: dark;
+        accent-color: var(--brand-red);
+        scrollbar-color: #363646 #0c0c10;
+      }
+    }
+
+    @layer reset {
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5.5rem;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        line-height: 1.55;
+        overflow-x: clip;
+        text-align: start;
+      }
+
+      img, svg, picture {
+        display: block;
+        max-width: 100%;
+      }
+
+      button, input, select, textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      ul[class], ol[class] {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      h1, h2, h3, h4, p {
+        margin: 0;
+      }
+    }
+
+    @layer base {
+      :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 2px solid var(--brand-red-text);
+        outline-offset: 3px;
+      }
+
+      .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .skip-link {
+        position: fixed;
+        inset-block-start: 0.75rem;
+        inset-inline-start: 0.75rem;
+        z-index: 9999;
+        padding: 0.75rem 1.25rem;
+        background: var(--brand-red);
+        color: #fff;
+        font-weight: 700;
+        border-radius: var(--radius-sm);
+      }
+
+      .container {
+        width: min(100% - (var(--gutter) * 2), var(--container-max));
+        margin-inline: auto;
+      }
+
+      .section {
+        padding-block: clamp(3.5rem, 6.5vw, 5.75rem);
+        position: relative;
+      }
+
+      .section--alt {
+        background:
+          radial-gradient(circle at 80% 10%, rgba(200, 16, 46, 0.08), transparent 48%),
+          linear-gradient(180deg, #0b0b0f 0%, #08080b 100%);
+        border-block: 1px solid var(--border-subtle);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.25rem;
+        margin-block-end: clamp(1.75rem, 3.5vw, 2.75rem);
+      }
+
+      .section-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--brand-red-text);
+        margin-block-end: 0.5rem;
+      }
+
+      .section-kicker::before {
+        content: "";
+        inline-size: 1.5rem;
+        block-size: 2px;
+        background: var(--brand-red);
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 1.3rem + 2.6vw, 3.35rem);
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        text-wrap: balance;
+      }
+
+      .section-subtitle {
+        max-inline-size: 56ch;
+        color: var(--text-secondary);
+        font-size: 0.98rem;
+        text-wrap: pretty;
+      }
+    }
+
+    @layer components {
+      /* ---------------- PRELOADER ---------------- */
+      .preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9000;
+        display: grid;
+        place-items: center;
+        background: #050507;
+        transition: opacity 0.45s var(--ease-out-expo), visibility 0.45s;
+      }
+
+      .preloader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .preloader__core {
+        display: grid;
+        justify-items: center;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .preloader__tach {
+        inline-size: 82px;
+        block-size: 82px;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.12);
+        border-top-color: var(--brand-red);
+        border-right-color: var(--brand-red-text);
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .preloader__tach {
+          animation: tach-spin 0.85s linear infinite;
+        }
+      }
+
+      .preloader__brand {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .preloader__brand span {
+        color: var(--brand-red-text);
+      }
+
+      .preloader__bar {
+        inline-size: 180px;
+        block-size: 3px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius-pill);
+        overflow: hidden;
+      }
+
+      .preloader__bar-fill {
+        block-size: 100%;
+        inline-size: 100%;
+        background: linear-gradient(90deg, var(--brand-red), #ff6b78);
+        transform-origin: left center;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .preloader__bar-fill {
+          animation: rev-load 0.65s var(--ease-out-expo) forwards;
+        }
+      }
+
+      /* ---------------- BUTTONS ---------------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        min-block-size: 44px;
+        padding: 0.72rem 1.35rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        font-weight: 600;
+        font-size: 0.92rem;
+        letter-spacing: 0.03em;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition:
+          background-color 0.22s ease,
+          border-color 0.22s ease,
+          color 0.22s ease,
+          transform 0.22s var(--ease-out-expo),
+          box-shadow 0.22s ease;
+      }
+
+      .btn:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      .btn--primary {
+        background: var(--brand-red);
+        color: #ffffff;
+        box-shadow: 0 8px 24px -6px var(--brand-red-glow);
+      }
+
+      .btn--primary:hover:not(:disabled) {
+        background: var(--brand-red-hover);
+        box-shadow: 0 12px 30px -4px rgba(225, 22, 56, 0.55);
+        transform: translateY(-1px);
+      }
+
+      .btn--secondary {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+        backdrop-filter: blur(8px);
+      }
+
+      .btn--secondary:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.42);
+        transform: translateY(-1px);
+      }
+
+      .btn--ghost {
+        background: transparent;
+        border-color: var(--border-subtle);
+        color: var(--text-primary);
+      }
+
+      .btn--ghost:hover:not(:disabled) {
+        border-color: var(--brand-red-text);
+        color: var(--brand-red-text);
+        background: rgba(255, 77, 94, 0.08);
+      }
+
+      .btn--sm {
+        min-block-size: 40px;
+        padding: 0.55rem 0.95rem;
+        font-size: 0.85rem;
+      }
+
+      .btn--icon {
+        min-inline-size: 44px;
+        min-block-size: 44px;
+        padding: 0.5rem;
+      }
+
+      /* ---------------- 1. ANNOUNCEMENT BAR ---------------- */
+      .announcement {
+        background: linear-gradient(90deg, #990a22 0%, #c8102e 50%, #990a22 100%);
+        color: #ffffff;
+        font-size: 0.82rem;
+        font-weight: 600;
+        border-block-end: 1px solid rgba(255, 255, 255, 0.14);
+        position: relative;
+        z-index: 60;
+      }
+
+      .announcement__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        min-block-size: 38px;
+        padding-block: 0.35rem;
+      }
+
+      .announcement__viewport {
+        flex: 1;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        text-align: center;
+      }
+
+      .announcement__text {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .announcement__code {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        padding: 0.12rem 0.48rem;
+        border-radius: 4px;
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px dashed rgba(255, 255, 255, 0.55);
+      }
+
+      .announcement__controls {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        flex-shrink: 0;
+      }
+
+      .announcement__btn {
+        min-inline-size: 30px;
+        min-block-size: 30px;
+        display: inline-grid;
+        place-items: center;
+        background: rgba(0, 0, 0, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .announcement__btn:hover {
+        background: rgba(0, 0, 0, 0.45);
+      }
+
+      /* ---------------- 2. STICKY NAVIGATION BAR ---------------- */
+      .site-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 50;
+        background: rgba(7, 7, 9, 0.78);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-block-end: 1px solid var(--border-subtle);
+        transition: background-color 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease;
+      }
+
+      .site-header.is-scrolled {
+        background: rgba(7, 7, 9, 0.94);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      }
+
+      /* Modern Scroll-Driven Header Enhancement */
+      @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+        @keyframes header-compact {
+          from {
+            background-color: rgba(7, 7, 9, 0.72);
+          }
+          to {
+            background-color: rgba(7, 7, 9, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+          }
+        }
+        .site-header {
+          animation: header-compact linear both;
+          animation-timeline: scroll(block root);
+          animation-range: 0px 140px;
+        }
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-block-size: 72px;
+        transition: min-block-size 0.25s ease;
+      }
+
+      .site-header.is-scrolled .header-inner {
+        min-block-size: 62px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        flex-shrink: 0;
+      }
+
+      .brand__mark {
+        inline-size: 38px;
+        block-size: 38px;
+        flex-shrink: 0;
+      }
+
+      .brand__text {
+        display: grid;
+        line-height: 1;
+      }
+
+      .brand__name {
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-style: italic;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .brand__name span {
+        color: var(--brand-red-text);
+      }
+
+      .brand__tag {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.2em;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        margin-block-start: 2px;
+      }
+
+      .primary-nav {
+        display: none;
+      }
+
+      @media (min-width: 980px) {
+        .primary-nav {
+          display: block;
+        }
+      }
+
+      .nav-list {
+        display: flex;
+        align-items: center;
+        gap: clamp(0.9rem, 1.5vw, 1.65rem);
+      }
+
+      .nav-link {
+        position: relative;
+        font-size: 0.88rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        padding-block: 0.45rem;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 0;
+        block-size: 2px;
+        background: var(--brand-red-text);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.24s var(--ease-out-expo);
+      }
+
+      .nav-link:hover,
+      .nav-link[aria-current="page"] {
+        color: var(--text-primary);
+      }
+
+      .nav-link:hover::after,
+      .nav-link[aria-current="page"]::after {
+        transform: scaleX(1);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        flex-shrink: 0;
+      }
+
+      .cart-trigger {
+        position: relative;
+        gap: 0.5rem;
+        padding-inline: 0.9rem;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+      }
+
+      .cart-trigger:hover {
+        border-color: var(--brand-red-text);
+      }
+
+      .cart-badge {
+        display: inline-grid;
+        place-items: center;
+        min-inline-size: 22px;
+        block-size: 22px;
+        padding-inline: 0.35rem;
+        border-radius: var(--radius-pill);
+        background: var(--brand-red);
+        color: #fff;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        transition: transform 0.25s var(--ease-snap);
+      }
+
+      .cart-badge.is-bump {
+        transform: scale(1.28);
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      @media (min-width: 980px) {
+        .mobile-menu-btn {
+          display: none;
+        }
+      }
+
+      /* ---------------- 3 & 4. FULL-SCREEN HERO SECTION ---------------- */
+      .hero {
+        position: relative;
+        min-block-size: calc(100svh - 110px);
+        display: grid;
+        align-items: center;
+        overflow: clip;
+        background: #070709;
+        isolation: isolate;
+      }
+
+      .hero__media {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+      }
+
+      .hero__img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        object-position: center 45%;
+        filter: saturate(1.1) contrast(1.08) brightness(0.54);
+        transform: scale(1.04);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .hero__img {
+          animation: hero-zoom 18s ease-in-out infinite alternate;
+        }
+      }
+
+      .hero__overlay {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(90deg, rgba(7, 7, 9, 0.96) 0%, rgba(7, 7, 9, 0.78) 46%, rgba(7, 7, 9, 0.36) 100%),
+          linear-gradient(180deg, rgba(7, 7, 9, 0.45) 0%, transparent 32%, rgba(7, 7, 9, 0.98) 100%),
+          radial-gradient(circle at 75% 32%, rgba(200, 16, 46, 0.25), transparent 48%);
+      }
+
+      .hero__grid-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(circle at 60% 50%, black 25%, transparent 80%);
+        pointer-events: none;
+      }
+
+      .hero__layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        align-items: center;
+        padding-block: clamp(3rem, 6vw, 5rem);
+      }
+
+      @media (min-width: 960px) {
+        .hero__layout {
+          grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+        }
+      }
+
+      .hero__content {
+        display: grid;
+        gap: 1.35rem;
+        justify-items: start;
+      }
+
+      .hero__pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.4rem 0.85rem;
+        border-radius: var(--radius-pill);
+        background: rgba(200, 16, 46, 0.16);
+        border: 1px solid rgba(255, 77, 94, 0.45);
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #ff949e;
+      }
+
+      .hero__pulse {
+        inline-size: 8px;
+        block-size: 8px;
+        border-radius: 50%;
+        background: #ff4d5e;
+        box-shadow: 0 0 12px #ff4d5e;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .hero__pulse {
+          animation: pulse-dot 2.2s ease-in-out infinite;
+        }
+      }
+
+      .hero__title {
+        font-family: var(--font-display);
+        font-size: clamp(2.85rem, 1.8rem + 5.2vw, 5.5rem);
+        font-weight: 800;
+        font-style: italic;
+        line-height: 0.92;
+        letter-spacing: 0.015em;
+        text-transform: uppercase;
+        text-wrap: balance;
+      }
+
+      .hero__title em {
+        font-style: italic;
+        color: var(--brand-red-text);
+        text-shadow: 0 0 36px rgba(200, 16, 46, 0.45);
+      }
+
+      .hero__desc {
+        max-inline-size: 56ch;
+        color: #d2d2dc;
+        font-size: clamp(1rem, 0.94rem + 0.3vw, 1.15rem);
+        text-wrap: pretty;
+      }
+
+      .hero__cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.95rem;
+        padding-block-start: 0.35rem;
+      }
+
+      .hero__cta-row .btn {
+        min-block-size: 50px;
+        padding-inline: 1.75rem;
+        font-size: 0.96rem;
+      }
+
+      .hero__telemetry {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem 2.25rem;
+        padding-block-start: 1.15rem;
+        border-block-start: 1px solid rgba(255, 255, 255, 0.12);
+        inline-size: 100%;
+      }
+
+      .telemetry-stat {
+        display: grid;
+        gap: 0.15rem;
+      }
+
+      .telemetry-stat__val {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        font-weight: 800;
+        line-height: 1;
+        color: #fff;
+      }
+
+      .telemetry-stat__lbl {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+
+      /* Hero Floating Visual Card */
+      .hero__showcase {
+        display: grid;
+        gap: 1rem;
+        position: relative;
+      }
+
+      .hero-float-card {
+        background: rgba(16, 16, 22, 0.84);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: var(--radius-lg);
+        padding: 1.25rem;
+        display: grid;
+        gap: 1rem;
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+        position: relative;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-float-card {
+          animation: float-slow 5.5s ease-in-out infinite;
+        }
+        .hero-enter {
+          animation: hero-stagger 0.75s var(--ease-out-expo) both;
+          animation-delay: var(--delay, 0ms);
+        }
+      }
+
+      .hero-float-card__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .hero-float-card__tag {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--brand-red-text);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .hero-float-card__badge {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: var(--radius-pill);
+        background: rgba(16, 185, 129, 0.18);
+        color: #6ee7b7;
+        border: 1px solid rgba(16, 185, 129, 0.4);
+      }
+
+      .hero-float-card__img-wrap {
+        aspect-ratio: 16 / 10;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: #0b0b0f;
+      }
+
+      .hero-float-card__img-wrap img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+      }
+
+      .hero-float-card__foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .hero-float-card__title {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .hero-float-card__price {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: var(--brand-red-text);
+        font-size: 1.1rem;
+      }
+
+      /* ---------------- 5. PRODUCT CATEGORIES ---------------- */
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.15rem;
+      }
+
+      .category-card {
+        position: relative;
+        display: grid;
+        grid-template-rows: 1fr auto;
+        min-block-size: 260px;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-surface);
+        text-align: start;
+        padding: 0;
+        cursor: pointer;
+        transition: border-color 0.28s ease, transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+      }
+
+      .category-card:hover,
+      .category-card.is-active {
+        border-color: var(--brand-red-text);
+        transform: translateY(-4px);
+        box-shadow: 0 18px 36px -10px rgba(200, 16, 46, 0.35);
+      }
+
+      .category-card__img {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        filter: brightness(0.62) contrast(1.06);
+        transition: transform 0.6s var(--ease-out-expo), filter 0.35s ease;
+      }
+
+      .category-card:hover .category-card__img {
+        transform: scale(1.08);
+        filter: brightness(0.75) contrast(1.1);
+      }
+
+      .category-card__scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(7, 7, 9, 0.15) 0%, rgba(7, 7, 9, 0.94) 92%);
+      }
+
+      .category-card__body {
+        position: relative;
+        z-index: 2;
+        align-self: end;
+        padding: 1.25rem;
+        display: grid;
+        gap: 0.3rem;
+      }
+
+      .category-card__count {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--brand-red-text);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .category-card__name {
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        line-height: 1.05;
+      }
+
+      .category-card__meta {
+        font-size: 0.84rem;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      /* ---------------- 6. CATALOG / FEATURED PRODUCTS ---------------- */
+      .catalog-toolbar {
+        display: grid;
+        gap: 1rem;
+        margin-block-end: 2rem;
+        padding: 1.15rem;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+      }
+
+      @media (min-width: 900px) {
+        .catalog-toolbar {
+          grid-template-columns: 1fr auto;
+          align-items: center;
+        }
+      }
+
+      .filter-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .filter-pill {
+        min-block-size: 40px;
+        padding: 0.45rem 1rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-elevated);
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .filter-pill:hover {
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+      }
+
+      .filter-pill[aria-pressed="true"] {
+        background: var(--brand-red);
+        border-color: var(--brand-red);
+        color: #ffffff;
+        box-shadow: 0 6px 18px -4px var(--brand-red-glow);
+      }
+
+      .search-sort-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+
+      .search-box {
+        position: relative;
+        flex: 1 1 240px;
+      }
+
+      .search-box__icon {
+        position: absolute;
+        inset-inline-start: 0.85rem;
+        inset-block-start: 50%;
+        transform: translateY(-50%);
+        color: var(--text-secondary);
+        pointer-events: none;
+      }
+
+      .search-box__input {
+        inline-size: 100%;
+        min-block-size: 44px;
+        padding: 0.55rem 2.4rem 0.55rem 2.55rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-canvas);
+        font-size: max(1rem, 0.92rem);
+      }
+
+      .search-box__input:focus {
+        border-color: var(--brand-red-text);
+      }
+
+      .search-box__clear {
+        position: absolute;
+        inset-inline-end: 0.35rem;
+        inset-block-start: 50%;
+        transform: translateY(-50%);
+        min-inline-size: 32px;
+        min-block-size: 32px;
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+
+      .search-box__clear[hidden] {
+        display: none;
+      }
+
+      .sort-select {
+        min-block-size: 44px;
+        padding: 0.55rem 0.95rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-canvas);
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+
+      .catalog-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-block-end: 1.25rem;
+        color: var(--text-secondary);
+        font-size: 0.88rem;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+        gap: 1.35rem;
+      }
+
+      .product-card {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        transition:
+          transform 0.32s var(--ease-out-expo),
+          border-color 0.25s ease,
+          box-shadow 0.32s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--border-accent);
+        background: var(--bg-card-hover);
+        box-shadow: 0 22px 42px -14px rgba(0, 0, 0, 0.75), 0 0 24px -10px var(--brand-red-glow);
+      }
+
+      .product-card__media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: #0a0a0d;
+      }
+
+      .product-card__img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        transition: transform 0.55s var(--ease-out-expo);
+      }
+
+      .product-card:hover .product-card__img {
+        transform: scale(1.08);
+      }
+
+      .product-card__badges {
+        position: absolute;
+        inset-block-start: 0.75rem;
+        inset-inline: 0.75rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.5rem;
+        pointer-events: none;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.28rem 0.6rem;
+        border-radius: 4px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .badge--discount {
+        background: var(--brand-red);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(200, 16, 46, 0.45);
+      }
+
+      .badge--tag {
+        background: rgba(7, 7, 9, 0.85);
+        color: #f4f4f7;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(6px);
+      }
+
+      .product-card__body {
+        padding: 1.15rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .product-card__top-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.76rem;
+        font-family: var(--font-mono);
+        color: var(--text-secondary);
+        text-transform: uppercase;
+      }
+
+      .product-card__rating {
+        color: #fbbf24;
+        font-weight: 700;
+      }
+
+      .product-card__title {
+        font-family: var(--font-display);
+        font-size: 1.38rem;
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: 0.01em;
+      }
+
+      .product-card__fitment {
+        font-size: 0.84rem;
+        color: var(--text-secondary);
+        line-height: 1.4;
+      }
+
+      .product-card__pricing {
+        display: flex;
+        align-items: baseline;
+        gap: 0.65rem;
+        margin-block-start: auto;
+        padding-block-start: 0.25rem;
+      }
+
+      .product-card__price {
+        font-family: var(--font-mono);
+        font-size: 1.22rem;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .product-card__mrp {
+        font-family: var(--font-mono);
+        font-size: 0.86rem;
+        color: var(--text-muted);
+        text-decoration: line-through;
+      }
+
+      .product-card__actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+        padding-block-start: 0.35rem;
+      }
+
+      .empty-state {
+        grid-column: 1 / -1;
+        padding: 3.5rem 1.5rem;
+        text-align: center;
+        background: var(--bg-surface);
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-md);
+        display: grid;
+        justify-items: center;
+        gap: 0.85rem;
+      }
+
+      /* ---------------- 7. BESTSELLERS SCROLLER ---------------- */
+      .bestseller-controls {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .bestseller-track {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(275px, 315px);
+        gap: 1.25rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-block-end: 0.85rem;
+        scrollbar-width: thin;
+      }
+
+      .bestseller-track > * {
+        scroll-snap-align: start;
+      }
+
+      /* ---------------- 8. SPECIAL OFFERS ---------------- */
+      .offers-banner {
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 960px) {
+        .offers-banner {
+          grid-template-columns: 1.05fr 1.25fr;
+          align-items: stretch;
+        }
+      }
+
+      .offer-hero {
+        background:
+          linear-gradient(135deg, rgba(200, 16, 46, 0.24) 0%, rgba(16, 16, 22, 0.96) 65%),
+          var(--bg-surface);
+        border: 1px solid var(--border-accent);
+        border-radius: var(--radius-lg);
+        padding: clamp(1.5rem, 3vw, 2.5rem);
+        display: grid;
+        align-content: space-between;
+        gap: 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .countdown-grid {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .countdown-box {
+        min-inline-size: 72px;
+        padding: 0.75rem 0.65rem;
+        background: rgba(7, 7, 9, 0.8);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        text-align: center;
+      }
+
+      .countdown-box__num {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--brand-red-text);
+      }
+
+      .countdown-box__lbl {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+      }
+
+      .coupon-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      .coupon-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.55rem 0.9rem;
+        background: rgba(7, 7, 9, 0.78);
+        border: 1px dashed var(--brand-red-text);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .coupon-btn:hover {
+        background: rgba(200, 16, 46, 0.22);
+        transform: translateY(-2px);
+      }
+
+      .bundles-grid {
+        display: grid;
+        gap: 1.15rem;
+      }
+
+      @media (min-width: 640px) {
+        .bundles-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .bundle-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 1.35rem;
+        display: grid;
+        gap: 0.9rem;
+        align-content: space-between;
+        transition: border-color 0.25s ease, transform 0.28s var(--ease-out-expo);
+      }
+
+      .bundle-card:hover {
+        border-color: var(--border-accent);
+        transform: translateY(-4px);
+      }
+
+      .bundle-card__img {
+        aspect-ratio: 16 / 9;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+      }
+
+      .bundle-card__img img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+      }
+
+      .bundle-card__items {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        display: grid;
+        gap: 0.3rem;
+      }
+
+      /* ---------------- 9. WHY CHOOSE RIDER BOX ---------------- */
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .pillar-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 1.65rem;
+        display: grid;
+        gap: 0.85rem;
+        align-content: start;
+        transition: border-color 0.25s ease, transform 0.28s var(--ease-out-expo);
+      }
+
+      .pillar-card:hover {
+        border-color: var(--border-accent);
+        transform: translateY(-4px);
+      }
+
+      .pillar-card__icon {
+        inline-size: 48px;
+        block-size: 48px;
+        border-radius: var(--radius-sm);
+        display: grid;
+        place-items: center;
+        background: rgba(200, 16, 46, 0.14);
+        border: 1px solid rgba(255, 77, 94, 0.35);
+        color: var(--brand-red-text);
+      }
+
+      .pillar-card__title {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .pillar-card__text {
+        color: var(--text-secondary);
+        font-size: 0.92rem;
+      }
+
+      /* ---------------- 10. CUSTOMER TESTIMONIALS ---------------- */
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .review-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 1.6rem;
+        display: grid;
+        gap: 1rem;
+        align-content: space-between;
+      }
+
+      .review-card__stars {
+        color: #fbbf24;
+        letter-spacing: 0.1em;
+        font-size: 0.95rem;
+      }
+
+      .review-card__quote {
+        color: #e4e4ec;
+        font-size: 0.96rem;
+        line-height: 1.6;
+        text-wrap: pretty;
+      }
+
+      .review-card__author {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-block-start: 0.85rem;
+        border-block-start: 1px solid var(--border-subtle);
+      }
+
+      .review-card__name {
+        font-weight: 700;
+        font-size: 0.94rem;
+      }
+
+      .review-card__bike {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--brand-red-text);
+      }
+
+      .review-card__verified {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: #6ee7b7;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+      }
+
+      /* ---------------- 11. INSTAGRAM GALLERY ---------------- */
+      .insta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.85rem;
+      }
+
+      @media (min-width: 768px) {
+        .insta-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.1rem;
+        }
+      }
+
+      @media (min-width: 1120px) {
+        .insta-grid {
+          grid-template-columns: repeat(6, 1fr);
+        }
+      }
+
+      .insta-tile {
+        position: relative;
+        aspect-ratio: 4 / 5;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-surface);
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .insta-tile img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        transition: transform 0.55s var(--ease-out-expo), filter 0.3s ease;
+      }
+
+      .insta-tile__overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 35%, rgba(200, 16, 46, 0.85) 100%);
+        opacity: 0;
+        display: grid;
+        align-content: end;
+        padding: 1rem;
+        color: #fff;
+        text-align: start;
+        transition: opacity 0.28s ease;
+      }
+
+      .insta-tile:hover img,
+      .insta-tile:focus-visible img {
+        transform: scale(1.08);
+        filter: brightness(0.75);
+      }
+
+      .insta-tile:hover .insta-tile__overlay,
+      .insta-tile:focus-visible .insta-tile__overlay {
+        opacity: 1;
+      }
+
+      .insta-tile__cap {
+        font-size: 0.82rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      /* ---------------- 12. CONTACT SECTION ---------------- */
+      .contact-grid {
+        display: grid;
+        gap: 2rem;
+      }
+
+      @media (min-width: 900px) {
+        .contact-grid {
+          grid-template-columns: 0.9fr 1.1fr;
+          align-items: start;
+        }
+      }
+
+      .contact-info-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: clamp(1.5rem, 3vw, 2.25rem);
+        display: grid;
+        gap: 1.35rem;
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .contact-item {
+        display: flex;
+        gap: 0.9rem;
+        align-items: flex-start;
+      }
+
+      .contact-item__icon {
+        inline-size: 40px;
+        block-size: 40px;
+        border-radius: var(--radius-sm);
+        background: rgba(200, 16, 46, 0.14);
+        border: 1px solid rgba(255, 77, 94, 0.35);
+        color: var(--brand-red-text);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .contact-item__label {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+
+      .contact-item__val {
+        font-weight: 600;
+        font-size: 0.96rem;
+      }
+
+      .contact-form {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: clamp(1.5rem, 3vw, 2.25rem);
+        display: grid;
+        gap: 1.15rem;
+      }
+
+      .form-row {
+        display: grid;
+        gap: 1rem;
+      }
+
+      @media (min-width: 600px) {
+        .form-row--2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.38rem;
+      }
+
+      .field label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #e4e4ec;
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        inline-size: 100%;
+        min-block-size: 48px;
+        padding: 0.68rem 0.9rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-canvas);
+        font-size: max(1rem, 0.95rem);
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .field textarea {
+        min-block-size: 112px;
+        resize: vertical;
+      }
+
+      .field :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+        border-color: #f87171;
+        background-color: rgba(248, 113, 113, 0.08);
+      }
+
+      .field :is(input, select, textarea):is(:user-valid, .user-valid-fallback) {
+        border-color: #34d399;
+      }
+
+      .error-msg {
+        display: none;
+        font-size: 0.8rem;
+        color: #fca5a5;
+        font-weight: 500;
+      }
+
+      .field :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+        display: block;
+      }
+
+      .form-status {
+        padding: 0.85rem 1rem;
+        border-radius: var(--radius-sm);
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        color: #a7f3d0;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      /* ---------------- 13. FOOTER ---------------- */
+      .site-footer {
+        background: #040406;
+        border-block-start: 1px solid var(--border-subtle);
+        padding-block: 3.75rem 2rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 2.25rem;
+        padding-block-end: 2.5rem;
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      .footer-heading {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-block-end: 0.95rem;
+        color: #fff;
+      }
+
+      .footer-links {
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .footer-links a,
+      .footer-links button {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        background: transparent;
+        border: 0;
+        padding: 0.15rem 0;
+        text-align: start;
+        cursor: pointer;
+        transition: color 0.2s ease, transform 0.2s ease;
+      }
+
+      .footer-links a:hover,
+      .footer-links button:hover {
+        color: var(--brand-red-text);
+        transform: translateX(3px);
+      }
+
+      .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block-start: 1.75rem;
+        color: var(--text-secondary);
+        font-size: 0.84rem;
+      }
+
+      .trust-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .trust-chip {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        padding: 0.25rem 0.55rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: 4px;
+        background: var(--bg-surface);
+        color: var(--text-secondary);
+      }
+
+      /* ---------------- NATIVE DIALOGS (MODALS, CART DRAWER, MOBILE MENU) ---------------- */
+      dialog {
+        color: var(--text-primary);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-surface);
+        padding: 0;
+        margin: auto;
+        opacity: 0;
+        transition-property: opacity, transform, display, overlay;
+        transition-duration: 0.28s;
+        transition-timing-function: var(--ease-out-expo);
+        transition-behavior: allow-discrete;
+      }
+
+      dialog:modal {
+        overscroll-behavior: contain;
+      }
+
+      dialog::backdrop {
+        background-color: rgba(0, 0, 0, 0);
+        backdrop-filter: blur(0px);
+        overflow: hidden;
+        overscroll-behavior: contain;
+        transition-property: background-color, backdrop-filter, display, overlay;
+        transition-duration: 0.28s;
+        transition-behavior: allow-discrete;
+      }
+
+      dialog[open]:not([data-closing]) {
+        opacity: 1;
+      }
+
+      dialog[open]:not([data-closing])::backdrop {
+        background-color: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(5px);
+      }
+
+      @starting-style {
+        dialog[open]:not([data-closing]) {
+          opacity: 0;
+        }
+        dialog[open]:not([data-closing])::backdrop {
+          background-color: rgba(0, 0, 0, 0);
+          backdrop-filter: blur(0px);
+        }
+      }
+
+      /* Centered Product & Lightbox Modal */
+      .rb-modal {
+        inline-size: min(92dvw, 840px);
+        max-block-size: 90dvh;
+        overflow-y: auto;
+        border-radius: var(--radius-lg);
+        box-shadow: 0 32px 72px rgba(0, 0, 0, 0.8);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .rb-modal {
+          transform: scale(0.95) translateY(10px);
+        }
+        .rb-modal[open]:not([data-closing]) {
+          transform: scale(1) translateY(0);
+        }
+        @starting-style {
+          .rb-modal[open]:not([data-closing]) {
+            transform: scale(0.95) translateY(10px);
+          }
+        }
+      }
+
+      .rb-modal__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.1rem 1.4rem;
+        border-block-end: 1px solid var(--border-subtle);
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--bg-surface);
+        z-index: 2;
+      }
+
+      .rb-modal__title {
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .rb-modal__body {
+        padding: 1.4rem;
+        display: grid;
+        gap: 1.4rem;
+      }
+
+      @media (min-width: 720px) {
+        .rb-modal__body--split {
+          grid-template-columns: 1fr 1.1fr;
+          align-items: start;
+        }
+      }
+
+      .rb-modal__img {
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        background: var(--bg-canvas);
+      }
+
+      .rb-modal__img img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+      }
+
+      .spec-list {
+        display: grid;
+        gap: 0.45rem;
+        padding: 0.9rem;
+        background: var(--bg-canvas);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        font-size: 0.86rem;
+      }
+
+      .spec-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        border-block-end: 1px solid rgba(255, 255, 255, 0.06);
+        padding-block-end: 0.35rem;
+      }
+
+      .spec-list li:last-child {
+        border-block-end: 0;
+        padding-block-end: 0;
+      }
+
+      .variant-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .variant-pill {
+        min-block-size: 36px;
+        padding: 0.35rem 0.8rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-elevated);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .variant-pill[aria-pressed="true"] {
+        border-color: var(--brand-red-text);
+        background: rgba(200, 16, 46, 0.2);
+        color: #fff;
+      }
+
+      /* Right-Side Shopping Cart Drawer & Left-Side Mobile Nav Drawer */
+      .drawer-dialog {
+        inset-block: 0;
+        inline-size: min(100dvw - 24px, 430px);
+        max-inline-size: none;
+        block-size: 100dvh;
+        max-block-size: none;
+        border-radius: 0;
+        display: none;
+        grid-template-rows: auto 1fr auto;
+      }
+
+      .drawer-dialog--cart {
+        grid-template-rows: auto auto 1fr auto;
+      }
+
+      .drawer-dialog[open] {
+        display: grid;
+      }
+
+      .drawer-dialog--right {
+        inset-inline-start: auto;
+        inset-inline-end: 0;
+        border-inline-end: 0;
+        border-block: 0;
+      }
+
+      .drawer-dialog--left {
+        inset-inline-start: 0;
+        inset-inline-end: auto;
+        inline-size: min(85dvw, 340px);
+        border-inline-start: 0;
+        border-block: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .drawer-dialog--right {
+          transform: translateX(100%);
+        }
+        .drawer-dialog--left {
+          transform: translateX(-100%);
+        }
+        .drawer-dialog[open]:not([data-closing]) {
+          transform: translateX(0);
+        }
+        @starting-style {
+          .drawer-dialog--right[open]:not([data-closing]) {
+            transform: translateX(100%);
+          }
+          .drawer-dialog--left[open]:not([data-closing]) {
+            transform: translateX(-100%);
+          }
+        }
+      }
+
+      .cart-header {
+        padding: 1.15rem 1.35rem;
+        border-block-end: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .cart-shipping {
+        padding: 0.85rem 1.35rem;
+        background: var(--bg-elevated);
+        border-block-end: 1px solid var(--border-subtle);
+        display: grid;
+        gap: 0.45rem;
+        font-size: 0.82rem;
+      }
+
+      .cart-shipping__bar {
+        inline-size: 100%;
+        block-size: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-pill);
+        overflow: hidden;
+      }
+
+      .cart-shipping__fill {
+        block-size: 100%;
+        background: linear-gradient(90deg, var(--brand-red), #34d399);
+        transition: width 0.35s var(--ease-out-expo);
+      }
+
+      .cart-items {
+        overflow-y: auto;
+        padding: 1.15rem 1.35rem;
+        display: grid;
+        gap: 0.95rem;
+        align-content: start;
+        overscroll-behavior: contain;
+      }
+
+      .cart-item {
+        display: grid;
+        grid-template-columns: 74px 1fr;
+        gap: 0.9rem;
+        padding: 0.85rem;
+        border-radius: var(--radius-md);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .cart-item__img {
+        inline-size: 74px;
+        block-size: 74px;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+      }
+
+      .cart-item__img img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+      }
+
+      .cart-item__info {
+        display: grid;
+        gap: 0.35rem;
+        min-inline-size: 0;
+      }
+
+      .cart-item__name {
+        font-weight: 700;
+        font-size: 0.92rem;
+        line-height: 1.25;
+      }
+
+      .cart-item__variant {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-secondary);
+      }
+
+      .cart-item__bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-block-start: 0.25rem;
+      }
+
+      .qty-stepper {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background: var(--bg-canvas);
+      }
+
+      .qty-stepper button {
+        min-inline-size: 30px;
+        min-block-size: 30px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .qty-stepper button:hover {
+        color: var(--brand-red-text);
+      }
+
+      .qty-stepper span {
+        min-inline-size: 26px;
+        text-align: center;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+      }
+
+      .cart-remove {
+        border: 0;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 0.78rem;
+        cursor: pointer;
+        padding: 0.25rem 0.4rem;
+      }
+
+      .cart-remove:hover {
+        color: #fca5a5;
+      }
+
+      .cart-footer {
+        padding: 1.15rem 1.35rem;
+        border-block-start: 1px solid var(--border-subtle);
+        background: var(--bg-canvas);
+        display: grid;
+        gap: 0.85rem;
+      }
+
+      .promo-form {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .promo-form input {
+        flex: 1;
+        min-block-size: 40px;
+        padding: 0.4rem 0.75rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-surface);
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+      }
+
+      .cart-totals {
+        display: grid;
+        gap: 0.35rem;
+        font-size: 0.9rem;
+      }
+
+      .cart-totals__row {
+        display: flex;
+        justify-content: space-between;
+        color: var(--text-secondary);
+      }
+
+      .cart-totals__grand {
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        color: #fff;
+        padding-block-start: 0.45rem;
+        border-block-start: 1px solid var(--border-subtle);
+      }
+
+      /* Mobile Navigation Drawer Links */
+      .mobile-nav-list {
+        padding: 1.25rem;
+        display: grid;
+        gap: 0.4rem;
+        align-content: start;
+      }
+
+      .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.85rem 1rem;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border: 1px solid transparent;
+      }
+
+      .mobile-nav-link:hover {
+        background: var(--bg-elevated);
+        border-color: var(--border-accent);
+        color: var(--brand-red-text);
+      }
+
+      /* Toast Notification (Non-blocking Top-Layer Popover / Fixed Fallback) */
+      .toast-stack {
+        position: fixed;
+        inset-block-end: 1.25rem;
+        inset-inline-end: 1.25rem;
+        z-index: 8000;
+        display: grid;
+        gap: 0.55rem;
+        max-inline-size: min(92dvw, 360px);
+        pointer-events: none;
+      }
+
+      .toast {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.85rem 1.05rem;
+        border-radius: var(--radius-sm);
+        background: #16161e;
+        border: 1px solid var(--border-accent);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.72);
+        font-size: 0.88rem;
+        font-weight: 600;
+        animation: toast-in 0.28s var(--ease-out-expo) both;
+      }
+
+      .toast__dot {
+        inline-size: 8px;
+        block-size: 8px;
+        border-radius: 50%;
+        background: var(--brand-red-text);
+        flex-shrink: 0;
+      }
+    }
+
+    @layer animations {
+      /* Scroll Reveal Animation (progressive: never hides content when JS/motion disabled) */
+      @media (prefers-reduced-motion: no-preference) {
+        [data-reveal] {
+          opacity: 0;
+          transform: translateY(22px);
+          transition:
+            opacity 0.65s var(--ease-out-expo),
+            transform 0.65s var(--ease-out-expo);
+          transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        [data-reveal].is-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes tach-spin {
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes rev-load {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+
+      @keyframes hero-zoom {
+        from { transform: scale(1.03); }
+        to { transform: scale(1.11); }
+      }
+
+      @keyframes pulse-dot {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.45); opacity: 0.55; }
+      }
+
+      @keyframes float-slow {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+
+      @keyframes hero-stagger {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes toast-in {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+    }
+
+    @media (forced-colors: active) {
+      .btn--primary,
+      .filter-pill[aria-pressed="true"],
+      .badge--discount {
+        border: 2px solid ButtonText;
+      }
+      .nav-link[aria-current="page"] {
+        text-decoration: underline;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Loading Animation -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader__core">
+      <div class="preloader__tach"></div>
+      <div class="preloader__brand">RIDER <span>BOX</span></div>
+      <div class="preloader__bar"><div class="preloader__bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- 1. ANNOUNCEMENT BAR -->
+  <div class="announcement" role="region" aria-label="Promotions">
+    <div class="container announcement__inner">
+      <div class="announcement__viewport">
+        <p id="announcement-text" class="announcement__text">
+          FREE EXPRESS PIT SHIPPING OVER ₹2,999 — USE CODE <span class="announcement__code">RIDER15</span> FOR 15% OFF
+        </p>
+      </div>
+      <div class="announcement__controls">
+        <button type="button" id="announcement-pause" class="announcement__btn" aria-label="Pause promotion rotation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button type="button" id="announcement-next" class="announcement__btn" aria-label="Next promotion">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. NAVIGATION BAR -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Rider Box Home">
+        <svg class="brand__mark" viewBox="0 0 44 44" fill="none" role="img" aria-label="Rider Box emblem">
+          <polygon points="6,4 38,4 42,22 34,40 10,40 2,22" fill="#14141b" stroke="#ff4d5e" stroke-width="2.2"/>
+          <path d="M13 30L19 14H28C31.5 14 33 16 32 19C31.2 21.5 29 22.8 26.5 23L31 30H26.2L22 23.4H19.4L17 30H13ZM20.5 20.2H25.2C26.7 20.2 27.6 19.5 27.9 18.5C28.2 17.5 27.5 17 26 17H21.7L20.5 20.2Z" fill="#ffffff"/>
+          <path d="M9 11L15 11" stroke="#c8102e" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">RIDER <span>BOX</span></span>
+          <span class="brand__tag">Moto Mods &amp; Gear</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#categories" class="nav-link">Categories</a></li>
+          <li><a href="#shop" class="nav-link">Shop Gear</a></li>
+          <li><a href="#bestsellers" class="nav-link">Bestsellers</a></li>
+          <li><a href="#offers" class="nav-link">Offers</a></li>
+          <li><a href="#why-us" class="nav-link">Why Us</a></li>
+          <li><a href="#gallery" class="nav-link">Gallery</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="header-search-btn" class="btn btn--ghost btn--icon" aria-label="Jump to product search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </button>
+
+        <button type="button" id="cart-open-btn" class="btn cart-trigger" aria-label="Open shopping cart" aria-controls="cart-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/>
+          </svg>
+          <span>Cart</span>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+
+        <button type="button" id="mobile-menu-open" class="btn btn--ghost btn--icon mobile-menu-btn" aria-label="Open navigation menu" aria-controls="mobile-nav-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 3 & 4. FULL-SCREEN ANIMATED HERO SECTION -->
+    <section id="top" class="hero" aria-label="Rider Box Showcase">
+      <div class="hero__media">
+        <img
+          src="https://live.staticflickr.com/5625/30498612082_792b0a706f_b.jpg"
+          alt="Superbike leaning hard into an asphalt race corner"
+          class="hero__img"
+          width="1024"
+          height="683"
+          fetchpriority="high"
+        >
+      </div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+
+      <div class="container hero__layout">
+        <div class="hero__content">
+          <div class="hero__pill hero-enter" style="--delay: 80ms;">
+            <span class="hero__pulse" aria-hidden="true"></span>
+            <span>2026 Track &amp; Street Drop • Live Stock</span>
+          </div>
+
+          <h1 class="hero__title hero-enter" style="--delay: 160ms;">
+            Built For The <em>Apex.</em><br>
+            Armored For The Street.
+          </h1>
+
+          <p class="hero__desc hero-enter" style="--delay: 240ms;">
+            Precision carbon helmets, razor-sharp Bi-LED optics, vibration-damped billet phone mounts, and dyno-tested performance mods curated for riders who refuse stock compromises.
+          </p>
+
+          <!-- 4. Shop Now & Explore Buttons -->
+          <div class="hero__cta-row hero-enter" style="--delay: 320ms;">
+            <a href="#shop" class="btn btn--primary">
+              <span>Shop Now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#categories" class="btn btn--secondary">
+              <span>Explore Upgrades</span>
+            </a>
+          </div>
+
+          <div class="hero__telemetry hero-enter" style="--delay: 400ms;">
+            <div class="telemetry-stat">
+              <span class="telemetry-stat__val" data-counter="15000" data-suffix="+">15,000+</span>
+              <span class="telemetry-stat__lbl">Bikes Upgraded</span>
+            </div>
+            <div class="telemetry-stat">
+              <span class="telemetry-stat__val">ECE 22.06</span>
+              <span class="telemetry-stat__lbl">Certified Protection</span>
+            </div>
+            <div class="telemetry-stat">
+              <span class="telemetry-stat__val">48 HR</span>
+              <span class="telemetry-stat__lbl">Pan-India Dispatch</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero__showcase hero-enter" style="--delay: 340ms;" aria-label="Featured Drop Spotlight">
+          <article class="hero-float-card">
+            <div class="hero-float-card__top">
+              <span class="hero-float-card__tag">Pit Drop Spotlight</span>
+              <span class="hero-float-card__badge">-25% Launch Deal</span>
+            </div>
+            <div class="hero-float-card__img-wrap">
+              <img
+                src="https://live.staticflickr.com/2820/11431770593_06edfb6b29_b.jpg"
+                alt="Red Italian sportbike upgraded with twin carbon slip-on exhaust"
+                width="1024"
+                height="680"
+              >
+            </div>
+            <div class="hero-float-card__foot">
+              <div>
+                <h2 class="hero-float-card__title">Carbon Slip-On &amp; Cockpit Kit</h2>
+                <p style="font-size: 0.82rem; color: var(--text-secondary);">Mandrel stainless + forged billet hardware</p>
+              </div>
+              <span class="hero-float-card__price">₹16,499</span>
+            </div>
+            <button type="button" class="btn btn--primary btn--sm" data-quick-add="p10">
+              Add Flagship Mod to Cart
+            </button>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. PRODUCT CATEGORIES -->
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Precision Divisions</p>
+            <h2 class="section-title">Explore Our Gear Categories</h2>
+          </div>
+          <p class="section-subtitle">
+            Tap any category below to filter our curated garage inventory instantly and inspect fitment specs.
+          </p>
+        </div>
+
+        <div class="category-grid" id="category-grid">
+          <button type="button" class="category-card" data-category-jump="helmets" data-reveal style="--reveal-delay: 40ms;">
+            <img class="category-card__img" src="https://upload.wikimedia.org/wikipedia/commons/d/de/HJC_Helmet_RPHA_11.jpg" alt="Matte carbon black and red full-face racing helmet" width="1507" height="1552" loading="lazy">
+            <span class="category-card__scrim" aria-hidden="true"></span>
+            <span class="category-card__body">
+              <span class="category-card__count">03 Models • ECE 22.06</span>
+              <span class="category-card__name">Motorcycle Helmets</span>
+              <span class="category-card__meta"><span>Aero Carbon &amp; Track Shells</span><span>&rarr;</span></span>
+            </span>
+          </button>
+
+          <button type="button" class="category-card" data-category-jump="lights" data-reveal style="--reveal-delay: 100ms;">
+            <img class="category-card__img" src="https://live.staticflickr.com/7367/12729797044_4b7699f392_b.jpg" alt="Stealth matte black superbike with dual LED DRL headlights" width="683" height="1024" loading="lazy">
+            <span class="category-card__scrim" aria-hidden="true"></span>
+            <span class="category-card__body">
+              <span class="category-card__count">03 Kits • IP68 Sealed</span>
+              <span class="category-card__name">LED Lights</span>
+              <span class="category-card__meta"><span>Bi-LED Projectors &amp; Fog Pods</span><span>&rarr;</span></span>
+            </span>
+          </button>
+
+          <button type="button" class="category-card" data-category-jump="mounts" data-reveal style="--reveal-delay: 160ms;">
+            <img class="category-card__img" src="https://live.staticflickr.com/65535/48137360708_e21d990875_b.jpg" alt="Matte black motorcycle handlebar clamp and digital cockpit" width="1024" height="683" loading="lazy">
+            <span class="category-card__scrim" aria-hidden="true"></span>
+            <span class="category-card__body">
+              <span class="category-card__count">03 Systems • OIS Safe</span>
+              <span class="category-card__name">Mobile Holders</span>
+              <span class="category-card__meta"><span>Vibration-Damped CNC Locks</span><span>&rarr;</span></span>
+            </span>
+          </button>
+
+          <button type="button" class="category-card" data-category-jump="mods" data-reveal style="--reveal-delay: 220ms;">
+            <img class="category-card__img" src="https://live.staticflickr.com/2820/11431770593_06edfb6b29_b.jpg" alt="Performance carbon twin exhaust on red superbike" width="1024" height="680" loading="lazy">
+            <span class="category-card__scrim" aria-hidden="true"></span>
+            <span class="category-card__body">
+              <span class="category-card__count">03 Upgrades • Billet</span>
+              <span class="category-card__name">Bike Modification</span>
+              <span class="category-card__meta"><span>Exhausts, Levers &amp; Mirrors</span><span>&rarr;</span></span>
+            </span>
+          </button>
+
+          <button type="button" class="category-card" data-category-jump="accessories" data-reveal style="--reveal-delay: 280ms;">
+            <img class="category-card__img" src="https://live.staticflickr.com/4128/4974483636_f8a993cef5_b.jpg" alt="Matte black motorcycle outfitted with modular tank and tail bags" width="1024" height="768" loading="lazy">
+            <span class="category-card__scrim" aria-hidden="true"></span>
+            <span class="category-card__body">
+              <span class="category-card__count">03 Essentials • Touring</span>
+              <span class="category-card__name">Other Accessories</span>
+              <span class="category-card__meta"><span>Gloves, Jackets &amp; Tail Bags</span><span>&rarr;</span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FEATURED PRODUCTS & INTERACTIVE CATALOG -->
+    <section id="shop" class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Full Garage Catalog</p>
+            <h2 class="section-title">Featured Gear &amp; Performance Mods</h2>
+          </div>
+          <p class="section-subtitle">
+            Filter by equipment class, search by part or bike use-case, inspect specifications, and load your Rider Box cart.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar" data-reveal>
+          <div class="filter-pills" role="group" aria-label="Filter products by category">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All Gear</button>
+            <button type="button" class="filter-pill" data-filter="helmets" aria-pressed="false">Helmets</button>
+            <button type="button" class="filter-pill" data-filter="lights" aria-pressed="false">LED Lights</button>
+            <button type="button" class="filter-pill" data-filter="mounts" aria-pressed="false">Mobile Holders</button>
+            <button type="button" class="filter-pill" data-filter="mods" aria-pressed="false">Bike Mods</button>
+            <button type="button" class="filter-pill" data-filter="accessories" aria-pressed="false">Other Accessories</button>
+          </div>
+
+          <search class="search-sort-row">
+            <div class="search-box">
+              <label for="product-search" class="visually-hidden">Search motorcycle accessories</label>
+              <svg class="search-box__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input
+                type="search"
+                id="product-search"
+                class="search-box__input"
+                placeholder="Search helmets, Bi-LED, exhaust..."
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+              <button type="button" id="search-clear-btn" class="search-box__clear" aria-label="Clear search query" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <label for="product-sort" class="visually-hidden">Sort products</label>
+            <select id="product-sort" class="sort-select">
+              <option value="featured">Sort: Featured First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Biggest Discount</option>
+            </select>
+          </search>
+        </div>
+
+        <div class="catalog-meta">
+          <p id="catalog-count" aria-live="polite">Showing 15 of 15 upgrades</p>
+          <button type="button" id="reset-filters-btn" class="btn btn--ghost btn--sm" hidden>Reset All Filters</button>
+        </div>
+
+        <div id="product-grid" class="product-grid">
+          <!-- Populated dynamically via clean JS template engine -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BESTSELLING ACCESSORIES -->
+    <section id="bestsellers" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Rider-Verified Favorites</p>
+            <h2 class="section-title">Bestselling Accessories</h2>
+          </div>
+          <div class="bestseller-controls">
+            <button type="button" id="bs-prev" class="btn btn--secondary btn--icon" aria-label="Scroll bestsellers left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" id="bs-next" class="btn btn--secondary btn--icon" aria-label="Scroll bestsellers right">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="bestseller-track" class="bestseller-track" tabindex="0" aria-label="Bestselling motorcycle accessories">
+          <!-- Populated dynamically from bestseller products -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SPECIAL OFFERS SECTION -->
+    <section id="offers" class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Pit-Stop Flash Deals</p>
+            <h2 class="section-title">Special Offers &amp; Combo Bundles</h2>
+          </div>
+          <p class="section-subtitle">
+            Lock in multi-mod savings and apply stackable pit codes directly inside your Rider Box cart.
+          </p>
+        </div>
+
+        <div class="offers-banner">
+          <div class="offer-hero" data-reveal>
+            <div style="display: grid; gap: 0.75rem;">
+              <span class="badge badge--discount" style="justify-self: start;">Weekend Track Flash</span>
+              <h3 class="section-title" style="font-size: clamp(1.9rem, 3vw, 2.75rem);">
+                Up to 27% OFF + Extra 15% Code
+              </h3>
+              <p style="color: #d4d4df;">
+                Tap any promo code below to copy and auto-apply it to your cart total before the timer hits zero.
+              </p>
+            </div>
+
+            <div class="countdown-grid" aria-label="Offer countdown">
+              <div class="countdown-box">
+                <span id="cd-hours" class="countdown-box__num">14</span>
+                <span class="countdown-box__lbl">Hours</span>
+              </div>
+              <div class="countdown-box">
+                <span id="cd-mins" class="countdown-box__num">42</span>
+                <span class="countdown-box__lbl">Minutes</span>
+              </div>
+              <div class="countdown-box">
+                <span id="cd-secs" class="countdown-box__num">30</span>
+                <span class="countdown-box__lbl">Seconds</span>
+              </div>
+            </div>
+
+            <div class="coupon-strip">
+              <button type="button" class="coupon-btn" data-apply-promo="RIDER15">
+                <strong>RIDER15</strong> <span>• 15% OFF</span>
+              </button>
+              <button type="button" class="coupon-btn" data-apply-promo="NIGHTRIDE20">
+                <strong>NIGHTRIDE20</strong> <span>• 20% OFF</span>
+              </button>
+              <button type="button" class="coupon-btn" data-apply-promo="CARBON10">
+                <strong>CARBON10</strong> <span>• 10% OFF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bundles-grid">
+            <article class="bundle-card" data-reveal style="--reveal-delay: 80ms;">
+              <div class="bundle-card__img">
+                <img src="https://live.staticflickr.com/8487/8181308190_d476c680f6_b.jpg" alt="Dual Bi-LED and fog light night beam visibility bundle" width="1024" height="640" loading="lazy">
+              </div>
+              <div style="display: grid; gap: 0.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                  <span class="badge badge--discount">Bundle Save ₹3,300</span>
+                  <span style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;">₹8,499</span>
+                </div>
+                <h3 class="product-card__title">Night Slayer Visibility Combo</h3>
+                <ul class="bundle-card__items">
+                  <li>• Bi-LED Projector Matrix 75W</li>
+                  <li>• TrailBlaze Dual-Beam Fog Pods (Pair)</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn--primary btn--sm" data-add-bundle="p4,p5">
+                Add Visibility Bundle to Cart
+              </button>
+            </article>
+
+            <article class="bundle-card" data-reveal style="--reveal-delay: 160ms;">
+              <div class="bundle-card__img">
+                <img src="https://live.staticflickr.com/5074/13915789697_2ba541a74c_b.jpg" alt="Panigale CNC lever and cockpit upgrade kit" width="1024" height="731" loading="lazy">
+              </div>
+              <div style="display: grid; gap: 0.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                  <span class="badge badge--discount">Bundle Save ₹1,900</span>
+                  <span style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;">₹5,499</span>
+                </div>
+                <h3 class="product-card__title">Street Cockpit &amp; Grip Kit</h3>
+                <ul class="bundle-card__items">
+                  <li>• AeroLock Pro Vibration-Damped Mount</li>
+                  <li>• Carbon-Knuckle Full-Gauntlet Gloves</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn--primary btn--sm" data-add-bundle="p7,p13">
+                Add Cockpit Bundle to Cart
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. WHY CHOOSE RIDER BOX -->
+    <section id="why-us" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">The Rider Box Standard</p>
+            <h2 class="section-title">Why Choose Rider Box?</h2>
+          </div>
+          <p class="section-subtitle">
+            Every helmet, LED pod, and billet mount passes real-world vibration, thermal, and monsoon endurance benchmarks before hitting our shelf.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card" data-reveal style="--reveal-delay: 40ms;">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3 class="pillar-card__title">Track &amp; Monsoon Certified</h3>
+            <p class="pillar-card__text">ECE 22.06 shell integrity, IP68 waterproof connectors, and 6061-T6 aerospace alloy hardware engineered for Indian highways and track days.</p>
+          </article>
+
+          <article class="pillar-card" data-reveal style="--reveal-delay: 100ms;">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <h3 class="pillar-card__title">Bolt-On Precision Fitment</h3>
+            <p class="pillar-card__text">Plug-and-play wiring harnesses, stainless mounting hardware, and model-matched link pipes — zero wire splicing or guesswork.</p>
+          </article>
+
+          <article class="pillar-card" data-reveal style="--reveal-delay: 160ms;">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3 class="pillar-card__title">48-Hr Express Pit Dispatch</h3>
+            <p class="pillar-card__text">Foam-armored packaging shipped within hours via air courier across 18,000+ Indian pin codes with live tracking.</p>
+          </article>
+
+          <article class="pillar-card" data-reveal style="--reveal-delay: 220ms;">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="pillar-card__title">18-Month Pit Warranty</h3>
+            <p class="pillar-card__text">Direct swap coverage on LED drivers, vibration dampers, and CNC locks — backed by real wrenching support on WhatsApp &amp; IG.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CUSTOMER TESTIMONIALS -->
+    <section id="testimonials" class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Verified Garage Reviews</p>
+            <h2 class="section-title">What Riders Say</h2>
+          </div>
+          <p class="section-subtitle">
+            4.9 / 5 average across 2,400+ verified builds from touring riders, canyon carvers, and track-day racers.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="review-card" data-reveal style="--reveal-delay: 40ms;">
+            <div class="review-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="review-card__quote">
+              “Mounted the AeroLock Pro with the OIS damper on my Interceptor 650 before a 1,800 km Western Ghats run. Zero camera buzz and the MagCharge held 100% battery even in heavy Coorg rain.”
+            </blockquote>
+            <div class="review-card__author">
+              <div>
+                <p class="review-card__name">Arjun Nair</p>
+                <p class="review-card__bike">RE Interceptor 650 • Bengaluru</p>
+              </div>
+              <span class="review-card__verified">Verified Buyer</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-reveal style="--reveal-delay: 120ms;">
+            <div class="review-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="review-card__quote">
+              “The Bi-LED Projector Matrix completely transformed night highway visibility on my Z900. Razor-sharp cut-off line that never blinds oncoming traffic, and the build quality feels OEM+.”
+            </blockquote>
+            <div class="review-card__author">
+              <div>
+                <p class="review-card__name">Rohan Kulkarni</p>
+                <p class="review-card__bike">Kawasaki Z900 • Pune</p>
+              </div>
+              <span class="review-card__verified">Verified Buyer</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-reveal style="--reveal-delay: 200ms;">
+            <div class="review-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="review-card__quote">
+              “Ordered the RB-X1 Carbon Helmet and Carbon-Tip Slip-On together. Packaging was bulletproof, helmet wind noise dropped noticeably above 130 km/h, and dispatch arrived in 36 hours.”
+            </blockquote>
+            <div class="review-card__author">
+              <div>
+                <p class="review-card__name">Vikramjeet Singh</p>
+                <p class="review-card__bike">KTM RC 390 • Chandigarh</p>
+              </div>
+              <span class="review-card__verified">Verified Buyer</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. INSTAGRAM GALLERY -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Community Builds • @riderbox.in</p>
+            <h2 class="section-title">Instagram Garage Feed</h2>
+          </div>
+          <a href="https://www.instagram.com/riderbox.in/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>
+            </svg>
+            <span>Follow @riderbox.in</span>
+          </a>
+        </div>
+
+        <div class="insta-grid" id="insta-grid">
+          <button type="button" class="insta-tile" data-insta-idx="0" aria-label="Inspect build photo: Dawn canyon lean on race track">
+            <img src="https://live.staticflickr.com/5818/22051775508_10a583ca62_b.jpg" alt="Track rider knee down through sweeping turn" width="1024" height="683" loading="lazy">
+            <span class="insta-tile__overlay"><span class="insta-tile__cap">Apex lean test • Track day telemetry build #riderbox</span></span>
+          </button>
+
+          <button type="button" class="insta-tile" data-insta-idx="1" aria-label="Inspect build photo: Stealth Panigale LED DRL setup">
+            <img src="https://live.staticflickr.com/7367/12729797044_4b7699f392_b.jpg" alt="Matte black superbike front fairing with LED DRL lights" width="683" height="1024" loading="lazy">
+            <span class="insta-tile__overlay"><span class="insta-tile__cap">Dark Stealth DRL &amp; fairing mirror upgrade</span></span>
+          </button>
+
+          <button type="button" class="insta-tile" data-insta-idx="2" aria-label="Inspect build photo: Matte carbon helmet prep">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/de/HJC_Helmet_RPHA_11.jpg" alt="Matte carbon black and red full-face racing helmet" width="1507" height="1552" loading="lazy">
+            <span class="insta-tile__overlay"><span class="insta-tile__cap">Fresh RB-X1 carbon shell ready before Sunday run</span></span>
+          </button>
+
+          <button type="button" class="insta-tile" data-insta-idx="3" aria-label="Inspect build photo: BMW S1000RR pit setup">
+            <img src="https://live.staticflickr.com/8348/8181272003_da2c2717f9_b.jpg" alt="Superbike parked in paddock" width="1024" height="640" loading="lazy">
+            <span class="insta-tile__overlay"><span class="insta-tile__cap">Winglet mirror &amp; CNC lever upgrade on S1000RR</span></span>
+          </button>
+
+          <button type="button" class="insta-tile" data-insta-idx="4" aria-label="Inspect build photo: Radial brake and forged rotor">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Brembo_motorcycle_brake.jpg" alt="Performance motorcycle disc brake caliper assembly" width="1024" height="768" loading="lazy">
+            <span class="insta-tile__overlay"><span class="insta-tile__cap">Radial caliper &amp; braided line bleed session</span></span>
+          </button>
+
+          <button type="button" class="insta-tile" data-insta-idx="5" aria-label="Inspect build photo: Custom garage cruiser build">
+            <img src="https://live.staticflickr.com/8489/8223258945_dbc73243a2_b.jpg" alt="Dark custom motorcycle in workshop" width="1024" height="819" loading="lazy">
+            <span class="insta-tile__overlay"><span class="insta-tile__cap">Late night custom shop mod check • @riderbox.in</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. CONTACT SECTION -->
+    <section id="contact" class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker">Fitment &amp; Custom Orders</p>
+            <h2 class="section-title">Connect With Rider Box</h2>
+          </div>
+          <p class="section-subtitle">
+            Not sure which mount stem size, exhaust link pipe, or helmet shell fits your ride? Ping our garage specialists.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card" data-reveal>
+            <div>
+              <h3 class="product-card__title" style="font-size: 1.75rem; text-transform: uppercase;">Pit-Stop Garage HQ</h3>
+              <p style="color: var(--text-secondary); margin-block-start: 0.4rem;">
+                Direct technical fitment advice, bulk club orders, and pan-India rider support.
+              </p>
+            </div>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+                </div>
+                <div>
+                  <div class="contact-item__label">Official Instagram</div>
+                  <a href="https://www.instagram.com/riderbox.in/" target="_blank" rel="noopener noreferrer" class="contact-item__val" style="color: var(--brand-red-text);">instagram.com/riderbox.in</a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+                </div>
+                <div>
+                  <div class="contact-item__label">Garage Support Email</div>
+                  <div class="contact-item__val">ride@riderbox.in</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="contact-item__label">Workshop &amp; Dispatch Bay</div>
+                  <div class="contact-item__val">HSR Layout Sector 2, Bengaluru • Mon–Sat 10 AM – 8 PM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate data-reveal style="--reveal-delay: 80ms;">
+            <div class="form-row form-row--2">
+              <div class="field">
+                <label for="c-name">Full Name <span aria-hidden="true">*</span></label>
+                <input id="c-name" name="name" type="text" autocomplete="name" required minlength="2" data-error="c-name-err" placeholder="e.g. Kabir Sharma">
+                <div id="c-name-err" class="error-msg">Error: Please enter your name (at least 2 characters).</div>
+              </div>
+
+              <div class="field">
+                <label for="c-email">Email Address <span aria-hidden="true">*</span></label>
+                <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required data-error="c-email-err" placeholder="rider@example.com">
+                <div id="c-email-err" class="error-msg">Error: Enter a valid email like rider@example.com.</div>
+              </div>
+            </div>
+
+            <div class="form-row form-row--2">
+              <div class="field">
+                <label for="c-bike">Motorcycle Model</label>
+                <input id="c-bike" name="bike" type="text" placeholder="e.g. Duke 390, GT 650, ZX-10R">
+              </div>
+
+              <div class="field">
+                <label for="c-topic">Upgrade Category</label>
+                <select id="c-topic" name="topic">
+                  <option value="Helmets & Sizing">Helmets &amp; Sizing</option>
+                  <option value="LED Lighting Fitment">LED Lighting Fitment</option>
+                  <option value="Mobile Mounts">Mobile Mounts</option>
+                  <option value="Exhaust & Performance Mods">Exhaust &amp; Performance Mods</option>
+                  <option value="Club / Bulk Inquiry">Club / Bulk Inquiry</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="c-msg">Modification Notes / Question <span aria-hidden="true">*</span></label>
+              <textarea id="c-msg" name="message" required minlength="8" data-error="c-msg-err" placeholder="Tell us your bike year and what part you want to install..."></textarea>
+              <div id="c-msg-err" class="error-msg">Error: Please add at least 8 characters describing your query.</div>
+            </div>
+
+            <button type="submit" class="btn btn--primary">Send Fitment Inquiry</button>
+            <div id="contact-status" class="form-status" role="status" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. PROFESSIONAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div style="display: grid; gap: 0.9rem; align-content: start;">
+          <a href="#top" class="brand">
+            <svg class="brand__mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <polygon points="6,4 38,4 42,22 34,40 10,40 2,22" fill="#14141b" stroke="#ff4d5e" stroke-width="2.2"/>
+              <path d="M13 30L19 14H28C31.5 14 33 16 32 19C31.2 21.5 29 22.8 26.5 23L31 30H26.2L22 23.4H19.4L17 30H13ZM20.5 20.2H25.2C26.7 20.2 27.6 19.5 27.9 18.5C28.2 17.5 27.5 17 26 17H21.7L20.5 20.2Z" fill="#ffffff"/>
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">RIDER <span>BOX</span></span>
+              <span class="brand__tag">International Moto Gear</span>
+            </span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; max-inline-size: 34ch;">
+            Performance motorcycle accessories, lighting systems, carbon helmets, and CNC modification hardware built for street and circuit riders.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Shop Divisions</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-category-jump="helmets">Motorcycle Helmets</button></li>
+            <li><button type="button" data-category-jump="lights">LED Headlights &amp; Pods</button></li>
+            <li><button type="button" data-category-jump="mounts">Mobile Holders</button></li>
+            <li><button type="button" data-category-jump="mods">Bike Modification Parts</button></li>
+            <li><button type="button" data-category-jump="accessories">Touring &amp; Protection</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Rider Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#shop">Featured Catalog</a></li>
+            <li><a href="#bestsellers">Bestsellers</a></li>
+            <li><a href="#offers">Special Offers &amp; Codes</a></li>
+            <li><a href="#why-us">Why Choose Rider Box</a></li>
+            <li><a href="#testimonials">Rider Reviews</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect &amp; Dispatch</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/riderbox.in/" target="_blank" rel="noopener noreferrer">Instagram @riderbox.in</a></li>
+            <li><a href="#contact">Fitment Help Desk</a></li>
+            <li><button type="button" id="footer-cart-trigger">Open Shopping Cart</button></li>
+            <li><a href="#top">Back to Top &uarr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="copyright-year">2026</span> RIDER BOX Moto Accessories. Interactive Client Showcase Demo (No real transactions).</p>
+        <div class="trust-chips" aria-label="Supported demo payment methods">
+          <span class="trust-chip">UPI</span>
+          <span class="trust-chip">VISA / MC</span>
+          <span class="trust-chip">RuPay</span>
+          <span class="trust-chip">DEMO STOREFRONT</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAILS MODAL (<dialog>) -->
+  <dialog id="product-modal" class="rb-modal" closedby="any" aria-labelledby="modal-product-title">
+    <div class="rb-modal__header">
+      <h1 id="modal-product-title" class="rb-modal__title">Product Details</h1>
+      <button type="button" id="modal-close-btn" class="btn btn--ghost btn--icon" aria-label="Close product details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="modal-product-body" class="rb-modal__body rb-modal__body--split">
+      <!-- Populated dynamically -->
+    </div>
+  </dialog>
+
+  <!-- INSTAGRAM LIGHTBOX MODAL (<dialog>) -->
+  <dialog id="insta-modal" class="rb-modal" closedby="any" aria-labelledby="insta-modal-title">
+    <div class="rb-modal__header">
+      <h1 id="insta-modal-title" class="rb-modal__title">@riderbox.in Build Spotlight</h1>
+      <button type="button" id="insta-close-btn" class="btn btn--ghost btn--icon" aria-label="Close gallery preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="insta-modal-body" class="rb-modal__body">
+      <!-- Populated dynamically -->
+    </div>
+  </dialog>
+
+  <!-- SHOPPING CART SIDEBAR (<dialog> drawer) -->
+  <dialog id="cart-drawer" class="drawer-dialog drawer-dialog--right drawer-dialog--cart" closedby="any" aria-labelledby="cart-drawer-title">
+    <div class="cart-header">
+      <div>
+        <h1 id="cart-drawer-title" class="rb-modal__title" style="font-size: 1.45rem;">Your Rider Box</h1>
+        <p id="cart-subtitle" style="font-size: 0.78rem; color: var(--text-secondary);">0 items selected</p>
+      </div>
+      <button type="button" id="cart-close-btn" class="btn btn--ghost btn--icon" aria-label="Close shopping cart" autofocus>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="cart-shipping">
+      <p id="shipping-status-text">Add <strong>₹2,999</strong> more to unlock Free Express Pit Shipping</p>
+      <div class="cart-shipping__bar">
+        <div id="shipping-progress-fill" class="cart-shipping__fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Scrollable Cart Items + Footer wrapper inside grid row 2 & 3 -->
+    <div id="cart-items-list" class="cart-items">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="cart-footer">
+      <form id="promo-form" class="promo-form">
+        <label for="promo-input" class="visually-hidden">Promo code</label>
+        <input id="promo-input" type="text" placeholder="Promo code (e.g. RIDER15)" autocomplete="off">
+        <button type="submit" class="btn btn--secondary btn--sm">Apply</button>
+      </form>
+
+      <div id="cart-totals" class="cart-totals">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr auto; gap: 0.55rem;">
+        <button type="button" id="checkout-demo-btn" class="btn btn--primary">
+          <span>Review Demo Order</span>
+        </button>
+        <button type="button" id="clear-cart-btn" class="btn btn--ghost btn--sm" aria-label="Clear shopping cart">
+          Clear
+        </button>
+      </div>
+      <p id="demo-order-msg" style="font-size: 0.76rem; color: #a7f3d0; display: none;" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- MOBILE NAVIGATION DRAWER (<dialog>) -->
+  <dialog id="mobile-nav-drawer" class="drawer-dialog drawer-dialog--left" closedby="any" aria-labelledby="mobile-nav-title">
+    <div class="cart-header">
+      <h1 id="mobile-nav-title" class="rb-modal__title" style="font-size: 1.4rem;">RIDER <span style="color: var(--brand-red-text);">BOX</span></h1>
+      <button type="button" id="mobile-menu-close" class="btn btn--ghost btn--icon" aria-label="Close navigation menu" autofocus>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile Navigation" style="overflow-y: auto;">
+      <ul class="mobile-nav-list">
+        <li><a href="#categories" class="mobile-nav-link"><span>Categories</span><span>&rarr;</span></a></li>
+        <li><a href="#shop" class="mobile-nav-link"><span>Shop Gear</span><span>&rarr;</span></a></li>
+        <li><a href="#bestsellers" class="mobile-nav-link"><span>Bestsellers</span><span>&rarr;</span></a></li>
+        <li><a href="#offers" class="mobile-nav-link"><span>Special Offers</span><span>&rarr;</span></a></li>
+        <li><a href="#why-us" class="mobile-nav-link"><span>Why Rider Box</span><span>&rarr;</span></a></li>
+        <li><a href="#testimonials" class="mobile-nav-link"><span>Rider Reviews</span><span>&rarr;</span></a></li>
+        <li><a href="#gallery" class="mobile-nav-link"><span>Instagram Gallery</span><span>&rarr;</span></a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span>Contact Garage</span><span>&rarr;</span></a></li>
+      </ul>
+    </nav>
+    <div class="cart-footer">
+      <a href="https://www.instagram.com/riderbox.in/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+        Follow @riderbox.in
+      </a>
+    </div>
+  </dialog>
+
+  <!-- Live Toast Feedback Container -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    /* ==========================================================================
+       RIDER BOX — SINGLE-FILE STOREFRONT APPLICATION LOGIC
+       Pure Vanilla JavaScript • localStorage Cart • Accessible Native Dialogs
+       ========================================================================== */
+    (() => {
+      'use strict';
+
+      /* ---------- 1. SAMPLE CATALOG DATA ---------- */
+      const CATEGORIES = {
+        all: 'All Gear',
+        helmets: 'Motorcycle Helmets',
+        lights: 'LED Lights',
+        mounts: 'Mobile Holders',
+        mods: 'Bike Modification',
+        accessories: 'Other Accessories'
+      };
+
+      const PROMOS = {
+        RIDER15: { rate: 0.15, label: '15% Pit Pass Discount' },
+        NIGHTRIDE20: { rate: 0.20, label: '20% Night Optics Discount' },
+        CARBON10: { rate: 0.10, label: '10% Carbon Club Discount' }
+      };
+
+      const PRODUCTS = [
+        {
+          id: 'p1',
+          sku: 'RB-HLM-01',
+          name: 'RB-X1 Carbon Aero Full-Face Helmet',
+          category: 'helmets',
+          price: 14999,
+          mrp: 18999,
+          rating: 4.9,
+          reviews: 312,
+          featured: true,
+          bestseller: true,
+          badge: 'ECE 22.06',
+          fitment: 'Carbon weave shell • Pinlock 70 visor • Titanium D-ring',
+          variants: ['Matte Carbon', 'Corsa Red / Black', 'Stealth Gloss'],
+          specs: {
+            Shell: '3K Pre-Preg Carbon Fiber',
+            Certification: 'ECE 22.06 & DOT FMVSS 218',
+            Weight: '1,290 g (+/- 50 g)',
+            Ventilation: '6 Intake + 4 Rear Exhaust Ports'
+          },
+          image: 'https://upload.wikimedia.org/wikipedia/commons/d/de/HJC_Helmet_RPHA_11.jpg'
+        },
+        {
+          id: 'p2',
+          sku: 'RB-HLM-02',
+          name: 'Apex Pro Carbon Fiber Helmet — Corsa',
+          category: 'helmets',
+          price: 11499,
+          mrp: 13999,
+          rating: 4.8,
+          reviews: 194,
+          featured: true,
+          bestseller: false,
+          badge: '3K Carbon',
+          fitment: '3K gloss carbon shell • Red plush liner • Smoke race visor',
+          variants: ['3K Carbon / Red', 'GP Anthracite', 'Matte Weave'],
+          specs: {
+            Shell: 'Full 3K Carbon Composite',
+            Certification: 'ECE 22.06 + ACU Gold',
+            Weight: '1,310 g',
+            Visor: 'Optivision Anti-Fog Smoke Shield'
+          },
+          image: 'https://live.staticflickr.com/4051/4318234141_a11c144593_b.jpg'
+        },
+        {
+          id: 'p3',
+          sku: 'RB-HLM-03',
+          name: 'Stealth GT-Touring Full-Face Helmet',
+          category: 'helmets',
+          price: 8799,
+          mrp: 10999,
+          rating: 4.7,
+          reviews: 158,
+          featured: false,
+          bestseller: true,
+          badge: 'Touring',
+          fitment: 'Drop-down sun visor • Intercom speaker pockets',
+          variants: ['Pearl Track White', 'Obsidian Matte'],
+          specs: {
+            Shell: 'High-Impact Composite Alloy',
+            Certification: 'ECE 22.06 Homologated',
+            SunVisor: 'UV400 Internal Smoke Shield',
+            Liner: 'Moisture-Wicking Removable Coolmax'
+          },
+          image: 'https://upload.wikimedia.org/wikipedia/commons/9/90/Full-Face_Helmet_9274.jpg'
+        },
+        {
+          id: 'p4',
+          sku: 'RB-LED-01',
+          name: 'Bi-LED Projector Headlight Matrix 75W',
+          category: 'lights',
+          price: 5499,
+          mrp: 7499,
+          rating: 4.9,
+          reviews: 428,
+          featured: true,
+          bestseller: true,
+          badge: '6000K Cut-Off',
+          fitment: 'Zero-glare razor beam • IP68 CNC heatsink housing',
+          variants: ['Dual Projector Assembly', '7-Inch Round Pod'],
+          specs: {
+            Output: '75W Dual-Core • 7,800 Lumens',
+            ColorTemp: '6000K Pure Daylight White',
+            Protection: 'IP68 Submersible & Dustproof',
+            Wiring: 'H4 / HS1 Plug-and-Play Relay'
+          },
+          image: 'https://live.staticflickr.com/65535/50982073837_72db5dab6e_b.jpg'
+        },
+        {
+          id: 'p5',
+          sku: 'RB-LED-02',
+          name: 'TrailBlaze Dual-Beam Fog Pods (Pair)',
+          category: 'lights',
+          price: 3999,
+          mrp: 5299,
+          rating: 4.9,
+          reviews: 367,
+          featured: true,
+          bestseller: true,
+          badge: 'Dual Color',
+          fitment: 'White low / Amber fog switchback • Crash guard clamps',
+          variants: ['22-28mm Bar Clamps', 'Fork Mount Brackets'],
+          specs: {
+            Power: '60W Pair (30W Per Pod)',
+            Modes: 'White High / Amber Low / Flasher',
+            Body: '6063 Extruded Anodized Alloy',
+            Warranty: '18-Month Direct Replacement'
+          },
+          image: 'https://live.staticflickr.com/8487/8181308190_d476c680f6_b.jpg'
+        },
+        {
+          id: 'p6',
+          sku: 'RB-LED-03',
+          name: 'Retro-Modern Halo LED Lamp Kit',
+          category: 'lights',
+          price: 2799,
+          mrp: 3699,
+          rating: 4.7,
+          reviews: 121,
+          featured: false,
+          bestseller: false,
+          badge: 'Halo DRL',
+          fitment: 'Classic round bezel • High-lumen street & cafe-racer upgrade',
+          variants: ['7-Inch Matte Black', 'Chrome Trim Ring'],
+          specs: {
+            Voltage: '12V DC Load-Matched',
+            LEDChips: 'OSRAM High-Intensity Matrix',
+            Waterproof: 'IP67 Ultrasonic Sealed',
+            Mount: 'Plug-and-Play H4 Connector'
+          },
+          image: 'https://upload.wikimedia.org/wikipedia/commons/e/e3/Motorcycle_light_%28Unsplash%29.jpg'
+        },
+        {
+          id: 'p7',
+          sku: 'RB-MNT-01',
+          name: 'AeroLock Pro Vibration-Damped Mount',
+          category: 'mounts',
+          price: 2499,
+          mrp: 3299,
+          rating: 4.9,
+          reviews: 519,
+          featured: true,
+          bestseller: true,
+          badge: 'OIS Safe',
+          fitment: 'CNC 6061-T6 aluminum • Dual-stage lock • Protects phone camera',
+          variants: ['Handlebar 22-32mm', 'Mirror Stem Base'],
+          specs: {
+            Material: 'CNC Billet 6061-T6 Aluminum',
+            Damping: 'Triple Silicone Elastomer Isolators',
+            LockType: 'One-Hand Twist & Snap Security',
+            Compatibility: 'All Phones 4.7" – 7.0"'
+          },
+          image: 'https://live.staticflickr.com/65535/48137360708_e21d990875_b.jpg'
+        },
+        {
+          id: 'p8',
+          sku: 'RB-MNT-02',
+          name: 'MagCharge Waterproof Handlebar Dock 15W',
+          category: 'mounts',
+          price: 3299,
+          mrp: 4199,
+          rating: 4.8,
+          reviews: 204,
+          featured: true,
+          bestseller: false,
+          badge: '15W PD',
+          fitment: 'Qi wireless + USB-C PD pass-through • Anti-theft hex bolt',
+          variants: ['Hardwire 12V Kit', 'SAE + USB-A Cable'],
+          specs: {
+            Charging: '15W Wireless + 20W USB-C Out',
+            Weather: 'IP67 Monsoon Sealed Switch',
+            PowerGuard: 'Auto Cutoff Under 11.8V Battery',
+            Bracket: '360° Ball-Head Anodized Arm'
+          },
+          image: 'https://live.staticflickr.com/1743/40798845720_c017835c3c_b.jpg'
+        },
+        {
+          id: 'p9',
+          sku: 'RB-MNT-03',
+          name: 'Fork-Stem Track Telemetry Mount Kit',
+          category: 'mounts',
+          price: 1899,
+          mrp: 2499,
+          rating: 4.8,
+          reviews: 147,
+          featured: false,
+          bestseller: false,
+          badge: 'Clip-On Fit',
+          fitment: 'Built for sportbikes with hollow steering stems + GoPro mount',
+          variants: ['12.7-24mm Expander', 'With Action Cam Arm'],
+          specs: {
+            Fitment: 'Sportbikes (R15, RC, Ninja, ZX, Panigale)',
+            LoadRating: 'Up to 450 g at 240 km/h',
+            Finish: 'Hard-Anodized Satin Black',
+            Extras: '3-Prong Action Camera Adapter'
+          },
+          image: 'https://live.staticflickr.com/1114/764888546_d073f8f38a_b.jpg'
+        },
+        {
+          id: 'p10',
+          sku: 'RB-MOD-01',
+          name: 'Carbon-Tip Titanium Slip-On Exhaust',
+          category: 'mods',
+          price: 16499,
+          mrp: 21999,
+          rating: 4.9,
+          reviews: 276,
+          featured: true,
+          bestseller: true,
+          badge: '+4.2 HP',
+          fitment: 'Removable dB killer • TIG-welded stainless link pipe',
+          variants: ['38-51mm Universal', 'Twins Link Pipe (650cc+)'],
+          specs: {
+            Body: 'Brushed Grade-5 Titanium & Carbon Sleeve',
+            WeightSave: '-2.8 kg vs Stock Muffler',
+            Baffle: 'Removable Track / Street dB Killer',
+            Includes: 'Swivel Springs, Clamp & Carbon Heatshield'
+          },
+          image: 'https://live.staticflickr.com/2820/11431770593_06edfb6b29_b.jpg'
+        },
+        {
+          id: 'p11',
+          sku: 'RB-MOD-02',
+          name: 'Radial Master Cylinder & Folding Levers',
+          category: 'mods',
+          price: 4499,
+          mrp: 5999,
+          rating: 4.8,
+          reviews: 163,
+          featured: true,
+          bestseller: false,
+          badge: 'CNC Alloy',
+          fitment: '6-click span adjuster • Folding anti-snap pivot blade',
+          variants: ['Matte Black / Red', 'Titanium / Black'],
+          specs: {
+            Piston: '17mm / 19mm Radial Forged Master',
+            Adjustment: '6-Position Tool-Free Span Dial',
+            Safety: '90° Upward Breakaway Hinge',
+            Sensors: 'Hydraulic Banjo Brake Switch Included'
+          },
+          image: 'https://live.staticflickr.com/5074/13915789697_2ba541a74c_b.jpg'
+        },
+        {
+          id: 'p12',
+          sku: 'RB-MOD-03',
+          name: 'Stealth Winglet Mirrors & Brake Caliper Kit',
+          category: 'mods',
+          price: 2899,
+          mrp: 3799,
+          rating: 4.7,
+          reviews: 189,
+          featured: false,
+          bestseller: true,
+          badge: 'Aero Wing',
+          fitment: 'Anti-glare blue convex glass • Delrin crash slider pucks',
+          variants: ['Bar-End Set (22mm)', 'Fairing Winglet Mount'],
+          specs: {
+            Glass: 'Optical Anti-Glare Blue Tint',
+            SliderCore: 'UHMW-PE + CNC Alloy Core',
+            Adjustment: 'Swivel Ball-Joint Dual Axis',
+            Bolts: 'Grade 10.9 High-Tensile Fasteners'
+          },
+          image: 'https://live.staticflickr.com/8348/8181272003_da2c2717f9_b.jpg'
+        },
+        {
+          id: 'p13',
+          sku: 'RB-ACC-01',
+          name: 'Carbon-Knuckle Full-Grain Leather Gloves',
+          category: 'accessories',
+          price: 3499,
+          mrp: 4499,
+          rating: 4.9,
+          reviews: 342,
+          featured: true,
+          bestseller: true,
+          badge: 'CE KP-2',
+          fitment: 'Full-grain goatskin leather • TPU scaphoid palm slider',
+          variants: ['Size M', 'Size L', 'Size XL'],
+          specs: {
+            Shell: '1.1mm Perforated Goatskin Leather',
+            Armor: 'Molded Carbon Knuckles + TPU Palm',
+            Bridge: 'Anti-Roll Pinky Finger Bridge',
+            Tech: 'Conductive Touchscreen Index & Thumb'
+          },
+          image: 'https://live.staticflickr.com/7383/27450717760_be94d34975_b.jpg'
+        },
+        {
+          id: 'p14',
+          sku: 'RB-ACC-02',
+          name: 'All-Weather 20L Modular Tail & Tank Bag',
+          category: 'accessories',
+          price: 4299,
+          mrp: 5499,
+          rating: 4.8,
+          reviews: 215,
+          featured: false,
+          bestseller: true,
+          badge: 'DryPack',
+          fitment: '1000D Cordura shell • Alloy G-hook quick-release loops',
+          variants: ['20L Solo Pack', '30L Expandable'],
+          specs: {
+            Capacity: '20 Liters Expandable to 26L',
+            Waterproof: 'Removable Seam-Taped Dry Liner',
+            Buckles: 'Aircraft-Grade Aluminum G-Hooks',
+            Carry: 'Padded Shoulder Strap Included'
+          },
+          image: 'https://live.staticflickr.com/4128/4974483636_f8a993cef5_b.jpg'
+        },
+        {
+          id: 'p15',
+          sku: 'RB-ACC-03',
+          name: 'Track-Armored CE Level-2 Leather Jacket',
+          category: 'accessories',
+          price: 9999,
+          mrp: 12999,
+          rating: 4.9,
+          reviews: 179,
+          featured: true,
+          bestseller: false,
+          badge: 'CE Level-2',
+          fitment: 'Full-grain cowhide leather • Perforated chest & back armor',
+          variants: ['Stealth Black (M)', 'Stealth Black (L)', 'Stealth Black (XL)'],
+          specs: {
+            Armor: 'CE Level-2 Shoulder, Elbow & Back',
+            Shell: '1.3mm Full-Grain Aniline Leather',
+            Liners: 'Detachable Thermal Vest Included',
+            Zippers: 'Heavy-Duty YKK Brass & Jacket-to-Pant Link'
+          },
+          image: 'https://live.staticflickr.com/7553/16076825200_49b3c248d4_b.jpg'
+        }
+      ];
+
+      const INSTA_POSTS = [
+        {
+          title: 'Apex Lean Telemetry Build',
+          caption: 'Track day lean angles dialed in with Rider Box carbon helmet & rearset kit. Tag @riderbox.in to get featured.',
+          image: 'https://live.staticflickr.com/5818/22051775508_10a583ca62_b.jpg',
+          likes: '2,840 likes'
+        },
+        {
+          title: 'Dark Stealth LED DRL & Fairing Setup',
+          caption: 'Razor-sharp LED daytime running brows and stealth winglet mirrors locked in.',
+          image: 'https://live.staticflickr.com/7367/12729797044_4b7699f392_b.jpg',
+          likes: '3,412 likes'
+        },
+        {
+          title: 'RB-X1 Carbon Shell Prep',
+          caption: 'Pre-dawn mountain departure — fresh carbon shell and anti-fog Pinlock shield ready for sunrise miles.',
+          image: 'https://upload.wikimedia.org/wikipedia/commons/d/de/HJC_Helmet_RPHA_11.jpg',
+          likes: '1,920 likes'
+        },
+        {
+          title: 'BMW S1000RR Paddock Check',
+          caption: 'CNC folding levers and stealth fairing mirrors sitting clean in the pit lane.',
+          image: 'https://live.staticflickr.com/8348/8181272003_da2c2717f9_b.jpg',
+          likes: '4,105 likes'
+        },
+        {
+          title: 'Radial Brake & Rotor Upgrade',
+          caption: 'Zero fade under hard trail braking — forged radial master cylinder + sintered pads.',
+          image: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Brembo_motorcycle_brake.jpg',
+          likes: '2,190 likes'
+        },
+        {
+          title: 'Late Night Custom Shop Mod',
+          caption: 'From custom scramblers to liter-class track weapons, every bolt is torqued to spec at Rider Box.',
+          image: 'https://live.staticflickr.com/8489/8223258945_dbc73243a2_b.jpg',
+          likes: '2,654 likes'
+        }
+      ];
+
+      const ANNOUNCEMENTS = [
+        'FREE EXPRESS PIT SHIPPING OVER ₹2,999 — USE CODE <span class="announcement__code">RIDER15</span> FOR 15% OFF',
+        'NIGHT SLAYER BI-LED PROJECTOR DROP LIVE — SAVE UP TO 27% + CODE <span class="announcement__code">NIGHTRIDE20</span>',
+        'SAME-DAY DISPATCH BEFORE 4 PM IST • 18-MONTH PIT-STOP HARDWARE WARRANTY'
+      ];
+
+      /* ---------- 2. STATE & STORAGE ---------- */
+      const STORAGE_KEY = 'riderbox_cart_v1';
+      const FREE_SHIPPING_THRESHOLD = 2999;
+
+      const state = {
+        category: 'all',
+        search: '',
+        sort: 'featured',
+        promoCode: null,
+        cart: loadCart(),
+        announcementIdx: 0,
+        announcementPaused: false
+      };
+
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter((item) => item && typeof item.id === 'string' && Number(item.qty) > 0);
+        } catch {
+          return [];
+        }
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+        } catch {
+          // Safe ignore if storage quota blocked
+        }
+      }
+
+      /* ---------- 3. UTILITIES & ACCESSIBILITY HELPERS ---------- */
+      const formatINR = (amount) => `₹${Number(amount).toLocaleString('en-IN')}`;
+      const calcDiscountPct = (price, mrp) => Math.max(0, Math.round(((mrp - price) / mrp) * 100));
+
+      function escapeHTML(str) {
+        return String(str).replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        })[ch]);
+      }
+
+      function getProductById(id) {
+        return PRODUCTS.find((p) => p.id === id);
+      }
+
+      // Cross-browser SVG fallback if offline or external image fails
+      function attachImageFallback(root = document) {
+        root.querySelectorAll('img').forEach((img) => {
+          if (img.dataset.fallbackBound) return;
+          img.dataset.fallbackBound = '1';
+          img.addEventListener('error', () => {
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = '1';
+            const label = encodeURIComponent(img.alt || 'RIDER BOX');
+            img.src = `data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23101016'/%3E%3Cpath d='M0 520 L800 420 L800 600 L0 600 Z' fill='%23c8102e' opacity='0.22'/%3E%3Ctext x='50%25' y='48%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5f5f7' font-family='sans-serif' font-weight='700' font-size='26'%3ERIDER BOX GEAR%3C/text%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23a4a4b5' font-family='sans-serif' font-size='15'%3E${label}%3C/text%3E%3C/svg%3E`;
+          });
+        });
+      }
+
+      // Smooth dialog close helper honoring browsers without top-layer exit transitions
+      let supportsDisplayTransition;
+      function canTransitionDisplay() {
+        if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+        if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+          supportsDisplayTransition = false;
+          return false;
+        }
+        const probe = document.createElement('div');
+        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+        probe.remove();
+        return supportsDisplayTransition;
+      }
+
+      function supportsTopLayerExit() {
+        return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+      }
+
+      async function closeDialogSmooth(dialog) {
+        if (!dialog.open) return;
+        if (!supportsTopLayerExit()) {
+          dialog.setAttribute('data-closing', '');
+          const animations = dialog.getAnimations({ subtree: true });
+          if (animations.length > 0) {
+            await Promise.race([
+              Promise.allSettled(animations.map((a) => a.finished)),
+              new Promise((r) => setTimeout(r, 420))
+            ]);
+          }
+          if (!dialog.hasAttribute('data-closing')) return;
+          dialog.removeAttribute('data-closing');
+        }
+        dialog.close();
+      }
+
+      function setupDialogBehavior(dialog) {
+        // Light-dismiss fallback where closedby="any" isn't supported (e.g. Safari)
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          let pressedOutside = false;
+          const isOutside = (e) => {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          dialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e); });
+          dialog.addEventListener('pointerup', (e) => {
+            if (pressedOutside && isOutside(e)) closeDialogSmooth(dialog);
+          });
+        }
+        dialog.addEventListener('cancel', (e) => {
+          if (e.cancelable) {
+            e.preventDefault();
+            closeDialogSmooth(dialog);
+          }
+        });
+      }
+
+      /* ---------- 4. TOAST FEEDBACK ---------- */
+      const toastStack = document.getElementById('toast-stack');
+      function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<span class="toast__dot" aria-hidden="true"></span><span>${escapeHTML(message)}</span>`;
+        toastStack.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 3000);
+      }
+
+      /* ---------- 5. PRELOADER & SCROLL OBSERVER ---------- */
+      const preloader = document.getElementById('preloader');
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => preloader.classList.add('is-done'), 550);
+      });
+      setTimeout(() => preloader.classList.add('is-done'), 1800);
+
+      // Reveal sections as they enter viewport
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          }
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Header scrolled state fallback for browsers without animation-timeline
+      const siteHeader = document.getElementById('site-header');
+      const updateHeaderScroll = () => {
+        siteHeader.classList.toggle('is-scrolled', window.scrollY > 36);
+      };
+      window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+      updateHeaderScroll();
+
+      /* ---------- 6. ANNOUNCEMENT BAR CONTROLS ---------- */
+      const announcementText = document.getElementById('announcement-text');
+      const announcementPauseBtn = document.getElementById('announcement-pause');
+      const announcementNextBtn = document.getElementById('announcement-next');
+
+      function renderAnnouncement(idx) {
+        state.announcementIdx = (idx + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length;
+        announcementText.innerHTML = ANNOUNCEMENTS[state.announcementIdx];
+      }
+
+      let announcementTimer = setInterval(() => {
+        if (!state.announcementPaused) renderAnnouncement(state.announcementIdx + 1);
+      }, 5000);
+
+      announcementNextBtn.addEventListener('click', () => {
+        renderAnnouncement(state.announcementIdx + 1);
+      });
+
+      announcementPauseBtn.addEventListener('click', () => {
+        state.announcementPaused = !state.announcementPaused;
+        announcementPauseBtn.setAttribute(
+          'aria-label',
+          state.announcementPaused ? 'Resume promotion rotation' : 'Pause promotion rotation'
+        );
+        announcementPauseBtn.innerHTML = state.announcementPaused
+          ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>'
+          : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+      });
+
+      /* ---------- 7. PRODUCT RENDERING, FILTERING & SEARCH ---------- */
+      const productGrid = document.getElementById('product-grid');
+      const bestsellerTrack = document.getElementById('bestseller-track');
+      const catalogCount = document.getElementById('catalog-count');
+      const resetFiltersBtn = document.getElementById('reset-filters-btn');
+      const searchInput = document.getElementById('product-search');
+      const searchClearBtn = document.getElementById('search-clear-btn');
+      const sortSelect = document.getElementById('product-sort');
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const categoryJumpButtons = document.querySelectorAll('[data-category-jump]');
+
+      function buildProductCardHTML(product, isBestsellerCard = false) {
+        const discount = calcDiscountPct(product.price, product.mrp);
+        const tagLabel = isBestsellerCard ? '★ Bestseller' : product.badge;
+        return `
+          <article class="product-card" data-product-id="${escapeHTML(product.id)}">
+            <div class="product-card__media">
+              <img
+                class="product-card__img"
+                src="${escapeHTML(product.image)}"
+                alt="${escapeHTML(product.name)}"
+                width="800"
+                height="600"
+                loading="lazy"
+              >
+              <div class="product-card__badges">
+                <span class="badge badge--discount">-${discount}% OFF</span>
+                <span class="badge badge--tag">${escapeHTML(tagLabel)}</span>
+              </div>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__top-meta">
+                <span>${escapeHTML(CATEGORIES[product.category] || product.category)}</span>
+                <span class="product-card__rating">★ ${product.rating.toFixed(1)} (${product.reviews})</span>
+              </div>
+              <h3 class="product-card__title">${escapeHTML(product.name)}</h3>
+              <p class="product-card__fitment">${escapeHTML(product.fitment)}</p>
+              <div class="product-card__pricing">
+                <span class="product-card__price">${formatINR(product.price)}</span>
+                <span class="product-card__mrp">${formatINR(product.mrp)}</span>
+              </div>
+              <div class="product-card__actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-action="view" data-id="${escapeHTML(product.id)}">
+                  View Details
+                </button>
+                <button type="button" class="btn btn--primary btn--sm" data-action="add" data-id="${escapeHTML(product.id)}">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function getFilteredProducts() {
+        const query = state.search.trim().toLowerCase();
+        let list = PRODUCTS.filter((p) => {
+          const matchesCat = state.category === 'all' || p.category === state.category;
+          const matchesQuery = !query ||
+            p.name.toLowerCase().includes(query) ||
+            p.fitment.toLowerCase().includes(query) ||
+            p.sku.toLowerCase().includes(query) ||
+            CATEGORIES[p.category].toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        });
+
+        switch (state.sort) {
+          case 'price-asc':
+            list = [...list].sort((a, b) => a.price - b.price);
+            break;
+          case 'price-desc':
+            list = [...list].sort((a, b) => b.price - a.price);
+            break;
+          case 'discount':
+            list = [...list].sort((a, b) => calcDiscountPct(b.price, b.mrp) - calcDiscountPct(a.price, a.mrp));
+            break;
+          default:
+            list = [...list].sort((a, b) => Number(b.featured) - Number(a.featured));
+        }
+        return list;
+      }
+
+      function renderCatalog() {
+        const filtered = getFilteredProducts();
+        const isFiltered = state.category !== 'all' || state.search.trim() !== '' || state.sort !== 'featured';
+
+        catalogCount.textContent = `Showing ${filtered.length} of ${PRODUCTS.length} upgrades`;
+        resetFiltersBtn.hidden = !isFiltered;
+
+        filterPills.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.filter === state.category ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.category-card').forEach((card) => {
+          card.classList.toggle('is-active', card.dataset.categoryJump === state.category);
+        });
+
+        if (filtered.length === 0) {
+          productGrid.innerHTML = `
+            <div class="empty-state">
+              <h3 class="product-card__title" style="font-size: 1.65rem;">No Matching Gear Found</h3>
+              <p style="color: var(--text-secondary);">Try clearing your search query or switching to All Gear.</p>
+              <button type="button" class="btn btn--primary btn--sm" id="empty-reset-btn">Show All ${PRODUCTS.length} Products</button>
+            </div>
+          `;
+          document.getElementById('empty-reset-btn')?.addEventListener('click', resetFilters);
+          return;
+        }
+
+        productGrid.innerHTML = filtered.map((p) => buildProductCardHTML(p, false)).join('');
+        attachImageFallback(productGrid);
+      }
+
+      function renderBestsellers() {
+        const bestsellers = PRODUCTS.filter((p) => p.bestseller);
+        bestsellerTrack.innerHTML = bestsellers.map((p) => buildProductCardHTML(p, true)).join('');
+        attachImageFallback(bestsellerTrack);
+      }
+
+      function resetFilters() {
+        state.category = 'all';
+        state.search = '';
+        state.sort = 'featured';
+        searchInput.value = '';
+        searchClearBtn.hidden = true;
+        sortSelect.value = 'featured';
+        renderCatalog();
+      }
+
+      filterPills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.filter;
+          renderCatalog();
+        });
+      });
+
+      categoryJumpButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.categoryJump;
+          renderCatalog();
+          document.getElementById('shop').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        state.search = searchInput.value;
+        searchClearBtn.hidden = searchInput.value.length === 0;
+        renderCatalog();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        searchClearBtn.hidden = true;
+        searchInput.focus();
+        renderCatalog();
+      });
+
+      sortSelect.addEventListener('change', () => {
+        state.sort = sortSelect.value;
+        renderCatalog();
+      });
+
+      resetFiltersBtn.addEventListener('click', resetFilters);
+
+      document.getElementById('header-search-btn').addEventListener('click', () => {
+        document.getElementById('shop').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        setTimeout(() => searchInput.focus({ preventScroll: true }), 350);
+      });
+
+      // Bestseller horizontal carousel arrow buttons
+      document.getElementById('bs-prev').addEventListener('click', () => {
+        bestsellerTrack.scrollBy({ left: -340, behavior: 'smooth' });
+      });
+      document.getElementById('bs-next').addEventListener('click', () => {
+        bestsellerTrack.scrollBy({ left: 340, behavior: 'smooth' });
+      });
+
+      /* ---------- 8. PRODUCT QUICK VIEW MODAL ---------- */
+      const productModal = document.getElementById('product-modal');
+      const modalTitle = document.getElementById('modal-product-title');
+      const modalBody = document.getElementById('modal-product-body');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+
+      setupDialogBehavior(productModal);
+      modalCloseBtn.addEventListener('click', () => closeDialogSmooth(productModal));
+
+      function openProductModal(productId) {
+        const product = getProductById(productId);
+        if (!product) return;
+
+        let selectedVariant = product.variants[0];
+        let qty = 1;
+        const discount = calcDiscountPct(product.price, product.mrp);
+
+        modalTitle.textContent = product.name;
+        const specsRows = Object.entries(product.specs).map(([k, v]) => `
+          <li><span style="color: var(--text-secondary);">${escapeHTML(k)}</span><strong>${escapeHTML(v)}</strong></li>
+        `).join('');
+
+        const variantBtns = product.variants.map((variant, idx) => `
+          <button type="button" class="variant-pill" data-variant="${escapeHTML(variant)}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
+            ${escapeHTML(variant)}
+          </button>
+        `).join('');
+
+        modalBody.innerHTML = `
+          <div class="rb-modal__img">
+            <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" width="800" height="600">
+          </div>
+          <div style="display: grid; gap: 1rem;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;">
+              <span class="badge badge--discount">-${discount}% OFF</span>
+              <span class="badge badge--tag">${escapeHTML(product.sku)}</span>
+              <span class="product-card__rating">★ ${product.rating.toFixed(1)} (${product.reviews} reviews)</span>
+            </div>
+
+            <div class="product-card__pricing" style="padding: 0;">
+              <span class="product-card__price" style="font-size: 1.65rem;">${formatINR(product.price)}</span>
+              <span class="product-card__mrp" style="font-size: 1rem;">${formatINR(product.mrp)}</span>
+            </div>
+
+            <p style="color: var(--text-secondary); font-size: 0.94rem;">${escapeHTML(product.fitment)}</p>
+
+            <div style="display: grid; gap: 0.45rem;">
+              <span style="font-size: 0.8rem; font-family: var(--font-mono); text-transform: uppercase; color: var(--text-secondary);">Select Variant / Fitment</span>
+              <div class="variant-pills">${variantBtns}</div>
+            </div>
+
+            <ul class="spec-list" aria-label="Technical specifications">${specsRows}</ul>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+              <div class="qty-stepper" aria-label="Quantity selector">
+                <button type="button" id="modal-qty-dec" aria-label="Decrease quantity">-</button>
+                <span id="modal-qty-val">1</span>
+                <button type="button" id="modal-qty-inc" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" id="modal-add-btn" class="btn btn--primary" style="flex: 1;">
+                Add to Rider Box • ${formatINR(product.price)}
+              </button>
+            </div>
+          </div>
+        `;
+
+        attachImageFallback(modalBody);
+
+        modalBody.querySelectorAll('.variant-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedVariant = btn.dataset.variant;
+            modalBody.querySelectorAll('.variant-pill').forEach((b) => {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+          });
+        });
+
+        const qtySpan = document.getElementById('modal-qty-val');
+        const addBtn = document.getElementById('modal-add-btn');
+
+        const syncQty = () => {
+          qtySpan.textContent = String(qty);
+          addBtn.textContent = `Add to Rider Box • ${formatINR(product.price * qty)}`;
+        };
+
+        document.getElementById('modal-qty-dec').addEventListener('click', () => {
+          if (qty > 1) {
+            qty -= 1;
+            syncQty();
+          }
+        });
+        document.getElementById('modal-qty-inc').addEventListener('click', () => {
+          qty += 1;
+          syncQty();
+        });
+
+        addBtn.addEventListener('click', () => {
+          addToCart(product.id, selectedVariant, qty);
+          closeDialogSmooth(productModal);
+          openCartDrawer();
+        });
+
+        productModal.showModal();
+      }
+
+      /* ---------- 9. INSTAGRAM LIGHTBOX ---------- */
+      const instaModal = document.getElementById('insta-modal');
+      const instaModalBody = document.getElementById('insta-modal-body');
+      setupDialogBehavior(instaModal);
+      document.getElementById('insta-close-btn').addEventListener('click', () => closeDialogSmooth(instaModal));
+
+      document.getElementById('insta-grid').addEventListener('click', (e) => {
+        const tile = e.target.closest('[data-insta-idx]');
+        if (!tile) return;
+        const post = INSTA_POSTS[Number(tile.dataset.instaIdx)];
+        if (!post) return;
+        instaModalBody.innerHTML = `
+          <div class="rb-modal__img" style="aspect-ratio: 16 / 10;">
+            <img src="${escapeHTML(post.image)}" alt="${escapeHTML(post.title)}" width="1024" height="683">
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <div>
+              <h2 class="product-card__title" style="font-size: 1.5rem;">${escapeHTML(post.title)}</h2>
+              <p style="color: var(--text-secondary); margin-block-start: 0.25rem;">${escapeHTML(post.caption)}</p>
+            </div>
+            <span class="badge badge--tag">${escapeHTML(post.likes)}</span>
+          </div>
+          <div style="display: flex; justify-content: flex-end;">
+            <a href="https://www.instagram.com/riderbox.in/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+              View on Instagram @riderbox.in
+            </a>
+          </div>
+        `;
+        attachImageFallback(instaModalBody);
+        instaModal.showModal();
+      });
+
+      /* ---------- 10. SHOPPING CART & LOCALSTORAGE ---------- */
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartOpenBtn = document.getElementById('cart-open-btn');
+      const cartCloseBtn = document.getElementById('cart-close-btn');
+      const cartCountBadge = document.getElementById('cart-count');
+      const cartSubtitle = document.getElementById('cart-subtitle');
+      const cartItemsList = document.getElementById('cart-items-list');
+      const cartTotalsEl = document.getElementById('cart-totals');
+      const shippingStatusText = document.getElementById('shipping-status-text');
+      const shippingProgressFill = document.getElementById('shipping-progress-fill');
+      const promoForm = document.getElementById('promo-form');
+      const promoInput = document.getElementById('promo-input');
+      const demoOrderMsg = document.getElementById('demo-order-msg');
+
+      setupDialogBehavior(cartDrawer);
+      cartOpenBtn.addEventListener('click', openCartDrawer);
+      document.getElementById('footer-cart-trigger').addEventListener('click', openCartDrawer);
+      cartCloseBtn.addEventListener('click', () => closeDialogSmooth(cartDrawer));
+
+      function openCartDrawer() {
+        demoOrderMsg.style.display = 'none';
+        renderCart();
+        cartDrawer.showModal();
+      }
+
+      function addToCart(productId, variant = null, qty = 1) {
+        const product = getProductById(productId);
+        if (!product) return;
+        const chosenVariant = variant || product.variants[0];
+        const existing = state.cart.find((c) => c.id === productId && c.variant === chosenVariant);
+
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          state.cart.push({ id: productId, variant: chosenVariant, qty });
+        }
+
+        saveCart();
+        renderCart();
+        bumpCartBadge();
+        showToast(`Added ${product.name} to your Rider Box`);
+      }
+
+      function updateCartItemQty(index, delta) {
+        const item = state.cart[index];
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          state.cart.splice(index, 1);
+        }
+        saveCart();
+        renderCart();
+      }
+
+      function removeCartItem(index) {
+        state.cart.splice(index, 1);
+        saveCart();
+        renderCart();
+      }
+
+      function bumpCartBadge() {
+        cartCountBadge.classList.remove('is-bump');
+        void cartCountBadge.offsetWidth;
+        cartCountBadge.classList.add('is-bump');
+        setTimeout(() => cartCountBadge.classList.remove('is-bump'), 280);
+      }
+
+      function renderCart() {
+        const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        cartCountBadge.textContent = String(totalItems);
+        cartSubtitle.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} in your box`;
+
+        let subtotal = 0;
+        if (state.cart.length === 0) {
+          cartItemsList.innerHTML = `
+            <div style="text-align: center; padding: 2.5rem 1rem; display: grid; gap: 0.75rem; justify-items: center;">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.6" aria-hidden="true">
+                <path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/>
+              </svg>
+              <p style="font-weight: 600;">Your Rider Box is empty</p>
+              <p style="color: var(--text-secondary); font-size: 0.85rem;">Add helmets, Bi-LED lights, or mods to preview your build total.</p>
+            </div>
+          `;
+        } else {
+          cartItemsList.innerHTML = state.cart.map((item, idx) => {
+            const product = getProductById(item.id);
+            if (!product) return '';
+            const lineTotal = product.price * item.qty;
+            subtotal += lineTotal;
+            return `
+              <article class="cart-item">
+                <div class="cart-item__img">
+                  <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" width="74" height="74">
+                </div>
+                <div class="cart-item__info">
+                  <h2 class="cart-item__name">${escapeHTML(product.name)}</h2>
+                  <p class="cart-item__variant">${escapeHTML(item.variant)}</p>
+                  <div class="cart-item__bottom">
+                    <div class="qty-stepper">
+                      <button type="button" data-cart-dec="${idx}" aria-label="Decrease quantity of ${escapeHTML(product.name)}">-</button>
+                      <span>${item.qty}</span>
+                      <button type="button" data-cart-inc="${idx}" aria-label="Increase quantity of ${escapeHTML(product.name)}">+</button>
+                    </div>
+                    <strong style="font-family: var(--font-mono); font-size: 0.92rem;">${formatINR(lineTotal)}</strong>
+                    <button type="button" class="cart-remove" data-cart-rm="${idx}" aria-label="Remove ${escapeHTML(product.name)}">Remove</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+          attachImageFallback(cartItemsList);
+        }
+
+        // Free shipping progress bar
+        const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+        const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+        shippingProgressFill.style.width = `${pct}%`;
+
+        if (subtotal === 0) {
+          shippingStatusText.innerHTML = `Add <strong>${formatINR(FREE_SHIPPING_THRESHOLD)}</strong> to unlock Free Express Pit Shipping`;
+        } else if (remaining > 0) {
+          shippingStatusText.innerHTML = `Add <strong>${formatINR(remaining)}</strong> more for Free Express Pit Shipping`;
+        } else {
+          shippingStatusText.innerHTML = `<strong style="color: #6ee7b7;">✓ Unlocked:</strong> Free Express Pit Shipping!`;
+        }
+
+        // Totals calculation with promo discount
+        const promo = state.promoCode ? PROMOS[state.promoCode] : null;
+        const discountAmt = promo ? Math.round(subtotal * promo.rate) : 0;
+        const shippingAmt = subtotal === 0 || remaining === 0 ? 0 : 149;
+        const total = Math.max(0, subtotal - discountAmt + shippingAmt);
+
+        cartTotalsEl.innerHTML = `
+          <div class="cart-totals__row"><span>Subtotal</span><span>${formatINR(subtotal)}</span></div>
+          ${promo ? `<div class="cart-totals__row" style="color: #6ee7b7;"><span>Promo (${escapeHTML(state.promoCode)})</span><span>-${formatINR(discountAmt)}</span></div>` : ''}
+          <div class="cart-totals__row"><span>Express Pit Shipping</span><span>${shippingAmt === 0 ? 'FREE' : formatINR(shippingAmt)}</span></div>
+          <div class="cart-totals__grand"><span>Total</span><span>${formatINR(total)}</span></div>
+        `;
+      }
+
+      // Event delegation for product cards across Catalog, Bestsellers & Hero quick-add
+      document.addEventListener('click', (e) => {
+        const viewBtn = e.target.closest('[data-action="view"]');
+        if (viewBtn) {
+          openProductModal(viewBtn.dataset.id);
+          return;
+        }
+
+        const addBtn = e.target.closest('[data-action="add"]');
+        if (addBtn) {
+          addToCart(addBtn.dataset.id);
+          return;
+        }
+
+        const quickAddBtn = e.target.closest('[data-quick-add]');
+        if (quickAddBtn) {
+          addToCart(quickAddBtn.dataset.quickAdd);
+          openCartDrawer();
+          return;
+        }
+
+        const bundleBtn = e.target.closest('[data-add-bundle]');
+        if (bundleBtn) {
+          const ids = bundleBtn.dataset.addBundle.split(',');
+          ids.forEach((id) => addToCart(id.trim()));
+          openCartDrawer();
+          return;
+        }
+
+        const promoBtn = e.target.closest('[data-apply-promo]');
+        if (promoBtn) {
+          const code = promoBtn.dataset.applyPromo;
+          state.promoCode = code;
+          promoInput.value = code;
+          navigator.clipboard?.writeText(code).catch(() => {});
+          renderCart();
+          showToast(`Promo ${code} applied & copied!`);
+        }
+      });
+
+      cartItemsList.addEventListener('click', (e) => {
+        const dec = e.target.closest('[data-cart-dec]');
+        if (dec) {
+          updateCartItemQty(Number(dec.dataset.cartDec), -1);
+          return;
+        }
+        const inc = e.target.closest('[data-cart-inc]');
+        if (inc) {
+          updateCartItemQty(Number(inc.dataset.cartInc), 1);
+          return;
+        }
+        const rm = e.target.closest('[data-cart-rm]');
+        if (rm) {
+          removeCartItem(Number(rm.dataset.cartRm));
+        }
+      });
+
+      promoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = promoInput.value.trim().toUpperCase();
+        if (!entered) return;
+        if (PROMOS[entered]) {
+          state.promoCode = entered;
+          renderCart();
+          showToast(`Applied ${entered}: ${PROMOS[entered].label}`);
+        } else {
+          showToast('Invalid promo code. Try RIDER15 or NIGHTRIDE20');
+        }
+      });
+
+      document.getElementById('clear-cart-btn').addEventListener('click', () => {
+        if (state.cart.length === 0) return;
+        state.cart = [];
+        state.promoCode = null;
+        promoInput.value = '';
+        saveCart();
+        renderCart();
+        showToast('Cart cleared');
+      });
+
+      document.getElementById('checkout-demo-btn').addEventListener('click', () => {
+        if (state.cart.length === 0) {
+          showToast('Add an accessory first to preview your order summary');
+          return;
+        }
+        demoOrderMsg.style.display = 'block';
+        demoOrderMsg.textContent = 'Demo Storefront Preview: Your build list is saved locally in this browser. No payment was charged.';
+      });
+
+      /* ---------- 11. MOBILE NAVIGATION DRAWER ---------- */
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      setupDialogBehavior(mobileDrawer);
+      document.getElementById('mobile-menu-open').addEventListener('click', () => mobileDrawer.showModal());
+      document.getElementById('mobile-menu-close').addEventListener('click', () => closeDialogSmooth(mobileDrawer));
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => closeDialogSmooth(mobileDrawer));
+      });
+
+      /* ---------- 12. FLASH OFFER COUNTDOWN TIMER ---------- */
+      const cdH = document.getElementById('cd-hours');
+      const cdM = document.getElementById('cd-mins');
+      const cdS = document.getElementById('cd-secs');
+      let remainingSeconds = (14 * 3600) + (42 * 60) + 30;
+      setInterval(() => {
+        remainingSeconds = remainingSeconds > 0 ? remainingSeconds - 1 : 14 * 3600;
+        const hrs = Math.floor(remainingSeconds / 3600);
+        const mins = Math.floor((remainingSeconds % 3600) / 60);
+        const secs = remainingSeconds % 60;
+        cdH.textContent = String(hrs).padStart(2, '0');
+        cdM.textContent = String(mins).padStart(2, '0');
+        cdS.textContent = String(secs).padStart(2, '0');
+      }, 1000);
+
+      /* ---------- 13. ACCESSIBLE CONTACT FORM VALIDATION ---------- */
+      const contactForm = document.getElementById('contact-form');
+      const contactStatus = document.getElementById('contact-status');
+
+      const linkError = (el, shown) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+
+      const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+      const dirtyFields = new WeakSet();
+
+      const syncControlValidity = (el, forceShow = false) => {
+        if (!el.matches?.('input, select, textarea') || !el.dataset.error) return;
+        const invalid = supportsUserInvalid
+          ? (el.matches(':user-invalid') || (forceShow && !el.validity.valid))
+          : ((dirtyFields.has(el) || forceShow) && !el.validity.valid);
+
+        if (!supportsUserInvalid && (dirtyFields.has(el) || forceShow)) {
+          el.classList.toggle('user-invalid-fallback', !el.validity.valid);
+          el.classList.toggle('user-valid-fallback', el.validity.valid);
+        }
+        el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+        linkError(el, invalid);
+      };
+
+      contactForm.querySelectorAll('input, select, textarea').forEach((el) => {
+        if (el.dataset.error) el.setAttribute('aria-invalid', 'false');
+      });
+
+      contactForm.addEventListener('blur', (e) => {
+        dirtyFields.add(e.target);
+        syncControlValidity(e.target);
+      }, true);
+
+      contactForm.addEventListener('input', (e) => {
+        if (e.target.hasAttribute('aria-invalid')) syncControlValidity(e.target);
+      });
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fields = [...contactForm.querySelectorAll('input, select, textarea')];
+        let firstInvalid = null;
+        fields.forEach((f) => {
+          dirtyFields.add(f);
+          if (!f.validity.valid && !firstInvalid) firstInvalid = f;
+          syncControlValidity(f, true);
+        });
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const riderName = document.getElementById('c-name').value.trim();
+        const bike = document.getElementById('c-bike').value.trim() || 'your motorcycle';
+        contactStatus.hidden = false;
+        contactStatus.textContent = `Pit Inquiry Logged for ${riderName} (${bike}). Our garage specialist will respond shortly. (Demo mode — no email sent.)`;
+        contactForm.reset();
+        fields.forEach((f) => {
+          dirtyFields.delete(f);
+          f.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+          if (f.dataset.error) {
+            f.setAttribute('aria-invalid', 'false');
+            linkError(f, false);
+          }
+        });
+        showToast('Fitment inquiry logged (Demo)');
+      });
+
+      /* ---------- 14. ACTIVE NAV SCROLLSPY ---------- */
+      const navLinks = [...document.querySelectorAll('.nav-link')];
+      const trackedSections = navLinks
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && trackedSections.length) {
+        const spy = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const id = `#${entry.target.id}`;
+              navLinks.forEach((link) => {
+                if (link.getAttribute('href') === id) link.setAttribute('aria-current', 'page');
+                else link.removeAttribute('aria-current');
+              });
+            }
+          }
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        trackedSections.forEach((sec) => spy.observe(sec));
+      }
+
+      /* ---------- 15. INITIALIZE STOREFRONT ---------- */
+      renderCatalog();
+      renderBestsellers();
+      renderCart();
+      attachImageFallback(document);
+    })();
+  </script>
+</body>
+</html>
